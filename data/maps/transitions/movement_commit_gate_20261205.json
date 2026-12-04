@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "kind": "movement_start_gate_and_coordinate_write",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "static": {
+    "predicate": "81:8773",
+    "caller": "81:84BF JSR",
+    "gate": "81:84C2 BCS",
+    "start": "81:84C4 JSL 81:8000",
+    "skip": "81:84CD",
+    "direction_mask_test": "81:8791 BIT $1554",
+    "mask_branch": "81:8794 BNE",
+    "coordinate_routine": "81:9A0B",
+    "x_store": "81:9A61 STA $1573",
+    "y_store": "81:9A73 STA $157D",
+    "carry_clear": "81:87B5 CLC",
+    "carry_set": "81:87B8 SEC"
+  },
+  "runtime": {
+    "core": "BSNES",
+    "baseline": "bsnes_village_loaded_20261204",
+    "separate_replays": true,
+    "exec_events": 4603,
+    "opcode_matches": 4603,
+    "dropped": 0,
+    "gate_frames": 20,
+    "down": {
+      "gate_fallthrough": 4,
+      "gate_taken": 0,
+      "mask_bne_taken": 4,
+      "mask_bne_fallthrough": 9
+    },
+    "up": {
+      "gate_fallthrough": 0,
+      "gate_taken": 20,
+      "mask_bne_taken": 0,
+      "mask_bne_fallthrough": 80
+    },
+    "coordinate_frames": 74,
+    "down_coordinate_entries": 5,
+    "down_x_store_executions": 4,
+    "down_y_store_executions": 4,
+    "up_coordinate_entries": 0,
+    "down_xy_writes_total": 24,
+    "up_xy_writes_total": 0,
+    "down_steps": [
+      {
+        "frame": 2104,
+        "old": 9,
+        "new": 10
+      },
+      {
+        "frame": 2108,
+        "old": 10,
+        "new": 11
+      },
+      {
+        "frame": 2112,
+        "old": 11,
+        "new": 12
+      },
+      {
+        "frame": 2116,
+        "old": 12,
+        "new": 13
+      }
+    ],
+    "up_before_after": [
+      9,
+      9
+    ],
+    "down_final_pack": "50",
+    "down_final_xy": [
+      29,
+      17
+    ],
+    "down_write_sha256": "21d0e14c2d604a6568993928c74f7350da283b579558a9209cb4b6cfdb6fff92",
+    "up_write_sha256": "a1c09f3dd42edc5acbe2892aa9bbb8605b04999603e05a33e992d17aa959e31a",
+    "proof_sha256": "03bb178a903e844adc8e3839d6426d46c08b68e214563be134ccc3547d2ae9c5",
+    "restored": true
+  },
+  "db": {
+    "events": 14500,
+    "captures": 48,
+    "complete": 45,
+    "truncated": 3,
+    "distinct_cpu_addresses": 414,
+    "rom_read_matches": 284,
+    "rom_read_mismatches": 0,
+    "integrity": "ok"
+  },
+  "limitations": "Village only. Separate replays, not one simultaneous trace. Branch path and return carry inferred from instruction order, not P register. Write callback PC is following instruction. $1554 direction-mask behavior supported in this baseline, full producer and event/party flags not yet resolved. No direct AB/B9 evidence.",
+  "new_runtime_edges": 0,
+  "official_progress_unchanged": 51.4
+}

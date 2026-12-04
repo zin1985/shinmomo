@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "d6b18eaac639eac4e4464ebd422ae17d453a1fb1",
+  "base_main_head_verified": "b73d0f9d8e812ad06677de964e844d3679b83528",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "Trace downstream coordinate write and actual movement permission beyond 81:888E property sampling. Snes9x 35 registered hooks zero events in B9 positive control; obtain compatible dungeon CPU trace via separate method. Continue queued AB/BD work. See docs/analysis/movement_carry_runtime_20261204.md"
+      "action": "Track $1554 directional mask producer and 81:8773 input selection; compare AB/B9 via compatible direct trace, continue queued exploration. See docs/analysis/movement_commit_gate_20261205.md"
     },
     {
       "order": 2,
@@ -698,7 +698,9 @@
     "docs/analysis/movement_flag154f_control_20261204.md",
     "data/maps/transitions/movement_flag154f_control_20261204.json",
     "docs/analysis/movement_carry_runtime_20261204.md",
-    "data/maps/transitions/movement_carry_runtime_20261204.json"
+    "data/maps/transitions/movement_carry_runtime_20261204.json",
+    "docs/analysis/movement_commit_gate_20261205.md",
+    "data/maps/transitions/movement_commit_gate_20261205.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -862,12 +864,12 @@
     "goal": "Decode pack96 entry02..05 within CC:DBF2..CC:DC5C using verified canonical ROM; preserve prior workstreams."
   },
   "last_completed_work_unit": {
-    "date": "2026-12-04",
-    "description": "BSNES village property routine 81:88C2 return and 81:888E BCS proved with 3010 opcode-matching events, 54 calls. Snes9x known transition positive control yielded zero execution callbacks; direct dungeon proof remains open.",
+    "date": "2026-12-05",
+    "description": "BSNES village movement-start gate 81:84C2 and coordinate commit 81:9A61/9A73 verified via matched controls. Direction-mask branch 81:8794 observed. 4603 opcode matches, no drops; direct dungeon proof open.",
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/movement_carry_runtime_20261204.md",
-    "derived_data": "data/maps/transitions/movement_carry_runtime_20261204.json"
+    "evidence": "docs/analysis/movement_commit_gate_20261205.md",
+    "derived_data": "data/maps/transitions/movement_commit_gate_20261205.json"
   },
   "completed_work_units": [
     {
@@ -1973,6 +1975,14 @@
       "project_percent_unchanged": 51.4,
       "evidence": "docs/analysis/movement_flag154f_control_20261204.md",
       "derived_data": "data/maps/transitions/movement_flag154f_control_20261204.json"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "BSNES village property routine 81:88C2 return and 81:888E BCS proved with 3010 opcode-matching events, 54 calls. Snes9x known transition positive control yielded zero execution callbacks; direct dungeon proof remains open.",
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/movement_carry_runtime_20261204.md",
+      "derived_data": "data/maps/transitions/movement_carry_runtime_20261204.json"
     }
   ]
 }

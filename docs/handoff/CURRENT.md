@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-05 movement start gate:** BSNES village same-state controls: 81:84C2 Down fallthrough4/Up skip20; direction mask BNE 81:8794 Down taken4/Up taken0. 81:9A61/9A73 coordinate stores and four Y steps confirmed; Up zero XY writes. 4603 opcode matches, zero drops, separate replays. DB14500 events. Direct dungeon proof still open; no new edge, 51.4% unchanged. See docs/analysis/movement_commit_gate_20261205.md.
+
 > **2026-12-04 movement property carry:** BSNES village Left74: 3010 opcode bytes match, 54 returns (CLC16/SEC38), 81:888E BCS taken38/fallthrough8, no drops. Property sampling branch verified, not universal movement permission. Snes9x B9 transition positive control had zero events despite 35 registered hooks; dungeon direct proof unavailable. DB5901 events; 51.4% unchanged. See docs/analysis/movement_carry_runtime_20261204.md.
 
 > **2026-12-04 movement control:** AB ordinary floor Right40 moves 3 tiles, Down40 toward property51 blocked. VM60 sets $154F bit1; isolated 8-run bit1 toggle controls show AB still blocked and B9 still enters regardless of bit1 (not genuine traversal proof). MR timer cycle5 BD64 cells, both numbered-choice models valid. No new edge, 51.4% unchanged. See docs/analysis/movement_flag154f_control_20261204.md.
