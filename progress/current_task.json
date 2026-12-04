@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "75469c2e97d344a2b9b526fb9fc7e8b44b6b7654",
+  "base_main_head_verified": "30f318025c895cfa0cfe42e8d0464ce3c3be3b82",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "Safely restore isolated hidden BizHawk and replay B9 route 4 ending (58,28); test real Down toward (58,29), then verify same-pack reload and conditional arrival (106,29), reverse guard, stable XY and phase. Continue BD rectangle [4,54,6,56], BD (23,59), AB (4,23) and other previously unvisited branches; promote only actual different-pack transitions to Viewer edges. See docs/analysis/dungeon_three_pack_static_frontier_20261204.md"
+      "action": "B9 reciprocal (58,29)<->(106,29) verified twice in separate shinmomo-legacy-sae Snes9x MR lane. Continue remaining 17 terminal56 guard candidates, prioritize BD rectangle [4,54,6,56], BD (23,59), AB (4,23). Preserve original state; do not claim CPU opcode execution from WRAM frame samples. See docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md"
     },
     {
       "order": 2,
@@ -684,7 +684,9 @@
     "data/maps/rendered/dungeon_tileset_28/index.json",
     "data/maps/rendered/dungeon_tileset_29/index.json",
     "data/maps/rendered/dungeon_tileset_30/index.json",
-    "data/maps/rendered/dungeon_tileset_37/index.json"
+    "data/maps/rendered/dungeon_tileset_37/index.json",
+    "docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md",
+    "data/maps/transitions/b9_same_pack_reciprocal_runtime_20261204.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -849,15 +851,12 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-04",
-    "description": "New ROM-derived bounded terminal 56 source guard/conditional arrival crosslink for three dungeons, checked against prior 24 routes. No runtime experiment.",
-    "static_guard_candidates": 19,
-    "previously_missing_conditional_arrival_xy": 17,
-    "prior_guard_intersections": 0,
+    "description": "Two B9 reciprocal same-pack coordinate transitions reproduced twice in isolated Snes9x MR lane, matching existing static guard and arrival candidates. No direct opcode PC proof or universal story condition.",
+    "same_pack_runtime_transitions": 2,
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/dungeon_three_pack_static_frontier_20261204.md",
-    "derived_data": "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
-    "reproduction_tool": "tools/python/audit_three_dungeon_static_frontier.py"
+    "evidence": "docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md",
+    "derived_data": "data/maps/transitions/b9_same_pack_reciprocal_runtime_20261204.json"
   },
   "completed_work_units": [
     {
@@ -1889,6 +1888,18 @@
       "local_raw_ROM_screenshots_frame_traces_committed": false,
       "all_dedicated_hidden_emulator_states_restored": true,
       "evidence": "docs/analysis/dungeon_three_pack_24_verified_routes_20261011.md"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "New ROM-derived bounded terminal 56 source guard/conditional arrival crosslink for three dungeons, checked against prior 24 routes. No runtime experiment.",
+      "static_guard_candidates": 19,
+      "previously_missing_conditional_arrival_xy": 17,
+      "prior_guard_intersections": 0,
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/dungeon_three_pack_static_frontier_20261204.md",
+      "derived_data": "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
+      "reproduction_tool": "tools/python/audit_three_dungeon_static_frontier.py"
     },
     {
       "date": "2026-12-04",

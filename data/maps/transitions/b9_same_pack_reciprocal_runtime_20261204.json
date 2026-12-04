@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "kind": "context_scoped_same_pack_runtime_transition",
+  "date": "2026-12-04",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "core": "Snes9x",
+  "lab": "shinmomo-legacy-sae",
+  "static_source": "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
+  "source_state_sha256": "ba0f4eb2b2f5e446ecb2df107e142af7ba63224d8751a6aa55db9d0166a662cb",
+  "source_state_original_unchanged": true,
+  "source_context": "Prior world entrance cheat-positioned; no scene XY writes during these experiments.",
+  "same_pack_runtime_transitions": 2,
+  "new_viewer_edges": 0,
+  "cpu_execution_hook_delivery_proven": false,
+  "story_gate_universal": false,
+  "rows": [
+    {
+      "guard_addr": "CD:5E34",
+      "terminal_candidate": "CD:5E39",
+      "source_pack": "0xB9",
+      "source_xy": [
+        58,
+        29
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x0C",
+      "destination_xy": [
+        106,
+        29
+      ],
+      "destination_coordinate_opcode_candidate": "CD:5DC1",
+      "initial_entry": "0x02",
+      "initial_xy": [
+        68,
+        25
+      ],
+      "sequence": [
+        [
+          "Left",
+          72
+        ],
+        [
+          "Down",
+          72
+        ],
+        [
+          "Left",
+          72
+        ],
+        [
+          "neutral",
+          120
+        ],
+        [
+          "Down",
+          24
+        ],
+        [
+          "neutral",
+          120
+        ]
+      ],
+      "initial_frame": 663412,
+      "arrival_frame": 663853,
+      "settled_end_frame": 663892,
+      "repeat_count": 2,
+      "identical_capture_segments": 6,
+      "capture_sha256": [
+        "5dcf8bf254ae368c6ba5cdd29bbd6231b8901e96daee52b65d81c2ec76867593",
+        "16845e2374e72ddfa177767707bd8e8cb1096f47c86fae2704142803b0476ed2",
+        "8d91928d51f78dbd4447437c5439dcf668b3fb38245e90dab6d8aa863180cad6",
+        "d04898169c2015c6e50e27cfa7040b88728eee8e770e0aad95e2f8fcf5a8bb8a",
+        "0ae059ce83f77e9a32a96b9ae633a0f09a8b0904083a040e32f754d2fafe6195",
+        "a491f066c11ac7c28bda514b5ff35757cab6766b725c30da6de3d888c9e30da9"
+      ],
+      "local_proof_sha256": "011931f66fedad118d1e7b34a54156e5c9cb7f458f2ebf41d6ebb73ecfba4407"
+    },
+    {
+      "guard_addr": "CD:5E82",
+      "terminal_candidate": "CD:5E87",
+      "source_pack": "0xB9",
+      "source_xy": [
+        106,
+        29
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x06",
+      "destination_xy": [
+        58,
+        29
+      ],
+      "destination_coordinate_opcode_candidate": "CD:5D25",
+      "initial_entry": "0x0C",
+      "sequence": [
+        [
+          "Up",
+          20
+        ],
+        [
+          "Down",
+          20
+        ],
+        [
+          "neutral",
+          120
+        ]
+      ],
+      "initial_frame": 663892,
+      "settled_end_frame": 664052,
+      "stable_followup_frames": 120,
+      "stable_end_frame": 664172,
+      "repeat_count": 2,
+      "identical_capture_segments": 3,
+      "capture_sha256": [
+        "23a0c6c89fcadb38c45989a5319d415bd06346035fc5150443f652baad98762",
+        "ef6bf43adb916ccb53ffdfc6149b438a61ddcdad0187065c68421f7698d9815f",
+        "125c905219722641746046449a675a08ed7f195b941f6686afa1cb604518f636"
+      ],
+      "stable_followup_sha256": "c2e954912ecd554fa9c624f2bcbf9eaf82c7ae372fab26b7eeadc448f1075ba",
+      "local_proof_sha256": "3d369930c55bb97999def4312e1900f179243f24f8b6ccf53f3ee44d4ffabefc"
+    }
+  ]
+}
