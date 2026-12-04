@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "kind": "actor_collision_direction_mask_and_isolated_intervention",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "static": {
+    "mask_producer": "81:84E8",
+    "mask_store": "81:84F8",
+    "table": "81:84FD",
+    "table_observed_bytes": [
+      16,
+      32,
+      64,
+      48,
+      48,
+      32
+    ],
+    "index": "bit length of nonzero $1562; zero maps to index0",
+    "direction_values": "$154A..$154D",
+    "direction_value_store": "81:885E STA $1549,Y",
+    "mask_test": "81:8791",
+    "actor_lookup": "81:B14F",
+    "actor_list": "$185E..$187D",
+    "actor_x": "$0659,X",
+    "actor_y": "$0699,X",
+    "actor_flag": "$0719,X",
+    "flag_test": "81:B17C BIT #$20",
+    "match_slot_store": "81:B18B STX $187F",
+    "match_return": "81:B18E SEC",
+    "note": "Index bounds and mode semantics not universally verified."
+  },
+  "village": {
+    "core": "BSNES",
+    "baseline": "bsnes_village_loaded_20261204",
+    "frames": 20,
+    "exec_events": 1952,
+    "opcode_matches": 1952,
+    "write_events": 251,
+    "dropped": 0,
+    "down": {
+      "mask": 16,
+      "mask_writes": 4,
+      "dir_index": 2,
+      "dir_value": 112,
+      "actor_clear": 4,
+      "actor_matches": 0
+    },
+    "up": {
+      "mask": 16,
+      "mask_writes": 20,
+      "dir_index": 4,
+      "dir_value": 15,
+      "actor_matches": 20,
+      "selected_slot": 7,
+      "actor_xy": [
+        9,
+        8
+      ],
+      "actor_flags": 16
+    },
+    "player_xy": [
+      9,
+      9
+    ],
+    "baseline_sha256": "5575f3a5ec8bb4fed81564c3e32f13849b31b0c59c192492abaeb37233ab0f84",
+    "separate_replays": true
+  },
+  "dungeon": {
+    "core": "Snes9x",
+    "AB": {
+      "source": "sae_q27f8485514c7fbdd_33",
+      "player_xy": [
+        4,
+        22
+      ],
+      "target_xy": [
+        4,
+        23
+      ],
+      "actor_slot": 8,
+      "actor_flags": 16,
+      "mask": 16,
+      "direction_value": 15,
+      "collision_slot": 8,
+      "observed_frames": 9,
+      "entered": false
+    },
+    "B9": {
+      "source": "sae_b9_terrain_01_78",
+      "target_xy": [
+        60,
+        12
+      ],
+      "target_actors": 0,
+      "mask": 16,
+      "direction_value": 113,
+      "entered": true
+    },
+    "snapshot_sha256": "3d63062dcfe925bc273d6d1e87f3c9b4076be33795d2bf23f1b5774978624321",
+    "direct_cpu_trace": false
+  },
+  "intervention": {
+    "address": "WRAM:0721",
+    "mask": 32,
+    "source": "sae_q27f8485514c7fbdd_33",
+    "frames": [
+      20,
+      120
+    ],
+    "cases": [
+      {
+        "value": 16,
+        "repeats": 2,
+        "guard_samples": 0,
+        "after_pack": "AB",
+        "after_entry": 2,
+        "after_xy": [
+          4,
+          22
+        ]
+      },
+      {
+        "value": 48,
+        "repeats": 2,
+        "guard_samples": 15,
+        "after_pack": "AC",
+        "after_entry": 2,
+        "after_xy": [
+          4,
+          55
+        ]
+      }
+    ],
+    "all_8_segment_hashes_verified": true,
+    "within_condition_identical_hashes": true,
+    "proof_sha256": "cfeeae0d443761e23c7c1f8fb8cbfd483a6bf39d61efde440dd2cb68aa27c255",
+    "normal_route_proven": false,
+    "restored": true
+  },
+  "proof_sha256": "7b6c5cdf56cf8885f4a2c07cec5cd47569898c6c489cf15167ea82ca2b3eaafc",
+  "db": {
+    "events": 16703,
+    "captures": 57,
+    "complete": 54,
+    "truncated": 3,
+    "distinct_cpu_addresses": 481,
+    "rom_read_matches": 284,
+    "rom_read_mismatches": 0,
+    "integrity": "ok"
+  },
+  "new_normal_runtime_edges": 0,
+  "intervention_only_matches": 1,
+  "official_progress_unchanged": 51.4
+}

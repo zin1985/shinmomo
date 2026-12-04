@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-05 actor collision:** $1554 mask producer 81:84F8, direction values and 81:B14F actor lookup verified in BSNES. AB (4,23) occupied by slot8 flags10, $154B=0F. Isolated $0721 bit5 10->30 allowed CD:30CC candidate -> AC entry02 (4,55) twice; unmodified controls blocked twice, 8 segment hashes verified. Intervention only; no normal edge promotion. DB16703 events, official51.4% unchanged. Next ordinary event release. See docs/analysis/actor_collision_bit5_control_20261205.md.
+
 > **2026-12-05 movement start gate:** BSNES village same-state controls: 81:84C2 Down fallthrough4/Up skip20; direction mask BNE 81:8794 Down taken4/Up taken0. 81:9A61/9A73 coordinate stores and four Y steps confirmed; Up zero XY writes. 4603 opcode matches, zero drops, separate replays. DB14500 events. Direct dungeon proof still open; no new edge, 51.4% unchanged. See docs/analysis/movement_commit_gate_20261205.md.
 
 > **2026-12-04 movement property carry:** BSNES village Left74: 3010 opcode bytes match, 54 returns (CLC16/SEC38), 81:888E BCS taken38/fallthrough8, no drops. Property sampling branch verified, not universal movement permission. Snes9x B9 transition positive control had zero events despite 35 registered hooks; dungeon direct proof unavailable. DB5901 events; 51.4% unchanged. See docs/analysis/movement_carry_runtime_20261204.md.
