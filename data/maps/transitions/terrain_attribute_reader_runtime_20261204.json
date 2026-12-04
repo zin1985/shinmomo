@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "kind": "terrain_attribute_reader_runtime",
+  "static": {
+    "pointer_table": "CF:0000",
+    "pointer_read": "C0:D47A",
+    "pointer_store": "C0:D47E",
+    "metatile_lookup": "C0:D70D/C0:D715",
+    "attribute_read": "C0:D71F",
+    "attribute_store": "C0:D721",
+    "attribute_wram": "13BA",
+    "bit_test_candidates": [
+      "81:B236",
+      "81:E49C",
+      "81:E4B7",
+      "81:E4CD"
+    ],
+    "universal_passability_proven": false
+  },
+  "runtime": {
+    "lab": "shinmomo-trace",
+    "core": "BSNES",
+    "source": "bsnes_village_loaded_20261204",
+    "input": "Down",
+    "frames": 74,
+    "separate_replays": true,
+    "execute_events": 288,
+    "routine_entries": 8,
+    "read_events": 8,
+    "rom_matches": 8,
+    "dropped": 0,
+    "read_addresses": [
+      "CF:069C",
+      "CF:069D",
+      "CF:069E"
+    ],
+    "read_value": 80,
+    "callback_pc": "80:D721",
+    "exec_sha256": "b14b73a6d72b4135b28404f1d8a9cfc95cb074ff940f43d3283671b064e8d607",
+    "read_sha256": "14f5bdaccce977bfb08aeac38f472218adacbd7be963936a044c76c50aab8329",
+    "zero_event_probe_ranges": [
+      "81:B232",
+      "81:E498",
+      "81:A353",
+      "81:A3A0"
+    ],
+    "restored": true
+  },
+  "bd_exploration": {
+    "additional_trials": 48,
+    "cumulative_trials": 96,
+    "observed_cells": 47,
+    "prior_cells": 35,
+    "best_distance": 22,
+    "new_matches": 0,
+    "restored": true,
+    "report_sha256": "42ed222658f1671458aea64b5b31dac3ce9056ecc94cf26dc7a2c926c41cb6f5"
+  },
+  "local_proof_sha256": "660c2191f028eb0c020ef69731835c790277892401bcd0f6b192cea30ae3dc52",
+  "new_runtime_edges": 0
+}
