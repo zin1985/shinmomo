@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "kind": "context_scoped_terrain_guided_exploration",
+  "core": "Snes9x",
+  "source_context": "Prior world entrance cheat-positioned; no scene XY writes during exploration.",
+  "terrain_models": [
+    {
+      "pack": "0xB9",
+      "tileset": 25,
+      "layout": 129,
+      "property_base": "CF:0DD8",
+      "observed_distinct_directed_edges": 202,
+      "conflicts": 0,
+      "attribute_counts": {
+        "0x40": {
+          "no_net_movement": 29,
+          "moved": 0
+        },
+        "0x50": {
+          "no_net_movement": 0,
+          "moved": 173
+        }
+      },
+      "holdout_count": 39,
+      "holdout_brier": 0.0002796478115103895,
+      "constant_brier": 0.07852511125238397
+    },
+    {
+      "pack": "0xBD",
+      "tileset": 36,
+      "layout": 150,
+      "property_base": "CF:11A0",
+      "observed_distinct_directed_edges": 66,
+      "conflicts": 0,
+      "attribute_counts": {
+        "0x40": {
+          "no_net_movement": 8,
+          "moved": 0
+        },
+        "0x50": {
+          "no_net_movement": 4,
+          "moved": 54
+        }
+      },
+      "holdout_count": 14,
+      "holdout_brier": 0.07155155872362662,
+      "constant_brier": 0.16921418773270627
+    }
+  ],
+  "model_limitations": "Direct XY alignment hypothesis, context-specific stationary input does not prove wall; destination-cell holdout is not independent story-state validation; soft costs only; CPU consumer and bit semantics unproven.",
+  "new_same_pack_runtime_transitions": 1,
+  "new_cross_pack_viewer_edges": 0,
+  "transition": {
+    "source_pack": "0xB9",
+    "source_entry": "0x02",
+    "source_xy": [
+      60,
+      12
+    ],
+    "static_terminal_candidate": "CD:5E12",
+    "destination_pack": "0xB9",
+    "destination_entry": "0x09",
+    "destination_xy": [
+      108,
+      12
+    ],
+    "pretrigger_xy": [
+      59,
+      12
+    ],
+    "input": [
+      [
+        "Right",
+        20
+      ],
+      [
+        "neutral",
+        120
+      ]
+    ],
+    "initial_frame": 663956,
+    "settled_end_frame": 664096,
+    "repeat_count": 2,
+    "identical_capture_segments": 2,
+    "segment_sha256": [
+      "04e6ab1de18801ba4c30d92eb4680e92900adb0ba77d5deb12fcbc20cc44f0e5",
+      "1228d7d4732cc2395b7f92e53d1d93d5018ace0c92a772b0d94bd85647da7507"
+    ],
+    "cpu_execution_proven": false,
+    "reverse_candidate": "CD:5E60",
+    "reverse_proven": false
+  },
+  "exploration": {
+    "previous_attempts": 144,
+    "terrain_guided_attempts": 24,
+    "hit_trial": 21,
+    "observed_cells": 143,
+    "old_route_union_cells": 172,
+    "new_vs_old": 115,
+    "restored": true
+  },
+  "local_proof_sha256": "e5b053d82ce05c63574b68441976d03f938c2e9c414d1c3bf862b306dc5078ba",
+  "local_exploration_report_sha256": "4b25818edbb08cbf49b82996fade5518f881cb424ae1cbd0fddbcb2190bd0651"
+}

@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "30f318025c895cfa0cfe42e8d0464ce3c3be3b82",
+  "base_main_head_verified": "d1bec4780e101faedf19b65cf2e7889dc3feace4",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "B9 reciprocal (58,29)<->(106,29) verified twice in separate shinmomo-legacy-sae Snes9x MR lane. Continue remaining 17 terminal56 guard candidates, prioritize BD rectangle [4,54,6,56], BD (23,59), AB (4,23). Preserve original state; do not claim CPU opcode execution from WRAM frame samples. See docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md"
+      "action": "B9 CD:5E12 (60,12)->entry09(108,12) confirmed twice after terrain-guided search. 3/19 static candidates runtime-matched. Reverse CD:5E60 unverified; continue BD/AB cross-pack guards and remaining B9. CF attribute bit 0x10 candidate, not a universal predicate; obtain direct CPU reader evidence. See docs/analysis/terrain_guided_b9_frontier_20261204.md"
     },
     {
       "order": 2,
@@ -686,7 +686,9 @@
     "data/maps/rendered/dungeon_tileset_30/index.json",
     "data/maps/rendered/dungeon_tileset_37/index.json",
     "docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md",
-    "data/maps/transitions/b9_same_pack_reciprocal_runtime_20261204.json"
+    "data/maps/transitions/b9_same_pack_reciprocal_runtime_20261204.json",
+    "docs/analysis/terrain_guided_b9_frontier_20261204.md",
+    "data/maps/transitions/terrain_guided_b9_frontier_20261204.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -851,12 +853,12 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-04",
-    "description": "Two B9 reciprocal same-pack coordinate transitions reproduced twice in isolated Snes9x MR lane, matching existing static guard and arrival candidates. No direct opcode PC proof or universal story condition.",
-    "same_pack_runtime_transitions": 2,
+    "description": "Terrain attribute correlation and soft terrain-guided search, B9 CD:5E12 runtime match reproduced; reverse not confirmed. No direct CPU proof.",
+    "same_pack_runtime_transitions": 1,
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md",
-    "derived_data": "data/maps/transitions/b9_same_pack_reciprocal_runtime_20261204.json"
+    "evidence": "docs/analysis/terrain_guided_b9_frontier_20261204.md",
+    "derived_data": "data/maps/transitions/terrain_guided_b9_frontier_20261204.json"
   },
   "completed_work_units": [
     {
@@ -1912,6 +1914,15 @@
       "evidence": "docs/analysis/dungeon_three_pack_static_frontier_20261204.md",
       "derived_data": "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
       "reproduction_tool": "tools/python/audit_three_dungeon_static_frontier.py"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "Two B9 reciprocal same-pack coordinate transitions reproduced twice in isolated Snes9x MR lane, matching existing static guard and arrival candidates. No direct opcode PC proof or universal story condition.",
+      "same_pack_runtime_transitions": 2,
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/b9_same_pack_reciprocal_runtime_20261204.md",
+      "derived_data": "data/maps/transitions/b9_same_pack_reciprocal_runtime_20261204.json"
     }
   ]
 }
