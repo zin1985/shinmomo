@@ -26,7 +26,9 @@ def main() -> None:
     raw_world = world_path.read_bytes()
     terrain_path = OUT / "data" / "terrain_research.json"
     raw_terrain = terrain_path.read_bytes() if terrain_path.exists() else b""
-    bundle_version = hashlib.sha256(raw_js + raw_world + raw_terrain).hexdigest()[:12]
+    vm_path = OUT / "data" / "vm_research.json"
+    raw_vm = vm_path.read_bytes() if vm_path.exists() else b""
+    bundle_version = hashlib.sha256(raw_js + raw_world + raw_terrain + raw_vm).hexdigest()[:12]
 
     missing_maps = []
     for m in world.get("maps", []):
@@ -66,7 +68,7 @@ def main() -> None:
 
     js_path = OUT / "viewer.js"
     js = js_path.read_text(encoding="utf-8-sig")
-    for name in ("world.json", "actor_semantics.json", "actor_behavior.json", "terrain_research.json"):
+    for name in ("world.json", "actor_semantics.json", "actor_behavior.json", "terrain_research.json", "vm_research.json"):
         js = js.replace(f"./data/{name}", f"./data/{name}?v={bundle_version}")
     hashed_js = f"viewer.{bundle_version}.js"
     (OUT / hashed_js).write_text(js, encoding="utf-8")

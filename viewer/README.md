@@ -300,3 +300,8 @@ docs/analysis/dungeon_three_pack_24_verified_routes_20261011.md.
 ## Static terrain research (2026-12-05)
 
 Toggle **静的地形・遷移候補** to inspect ROM-backed attributes and hypothesis classes on 144 normal configurations. Mode7 is not treated as normal terrain. Click a map cell to see attribute, actor seed candidates, existing arrivals/hotspots, and dungeon guard provenance. Cyan denotes context-scoped normal controller matches, orange intervention-only matches, yellow static candidates, pink observed obstruction. None of these creates a new confirmed graph edge. Static floor-only connected component counts are not a guarantee of actual movement. Regenerate metadata locally using the pinned ROM with `python tools/python/build_static_terrain_research.py --rom PATH`; run `python scripts/test_static_terrain_viewer.py` after building source and public bundle.
+
+
+## Static VM census (2026-12-05)
+
+The VM research panel summarizes bounded entry CFG analysis and actor-condition coverage. Unbound transition rows now expose static path status and detailed entry/blocker information. These are research paths, not runtime or source-map proofs. The AB map additionally allows a research-only preview of the two actor seed placements controlled by $1255 bit7. Rebuild locally with `python tools/python/build_static_vm_research.py --rom PATH`; after preparing the public bundle run `python scripts/test_static_vm_viewer.py`.

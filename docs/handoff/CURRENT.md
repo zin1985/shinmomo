@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-05 static VM census:** 230 packs, 8039 entries, 45468 entry-weighted instruction positions; 5756 no blocker /2283 partial, 492 unparsed headers. 1220/1314 candidate CFG paths, no new edge. AB exact placement branch flag7F ($1255 bit7): (4,23) if zero, (3,23) otherwise; CD:3163 A1 reference, ordinary trigger unresolved. Viewer VM summary and research preview, local Chrome PASS. See docs/analysis/static_vm_census_viewer_20261205.md.
+
 > **2026-12-05 static viewer batch:** 144 normal configs /657664 cells exact ROM layout match, 817 actor seed/11 hotspot/354 arrival/19 guard joins; Mode7 5 separate. Viewer research overlay and cell inspector, source+bundle tests and Chrome PASS. 149/77/1314 unchanged; no new confirmed graph edge. Prioritize static VM/actor gates. See docs/analysis/static_terrain_viewer_batch_20261205.md.
 
 > **2026-12-05 actor collision:** $1554 mask producer 81:84F8, direction values and 81:B14F actor lookup verified in BSNES. AB (4,23) occupied by slot8 flags10, $154B=0F. Isolated $0721 bit5 10->30 allowed CD:30CC candidate -> AC entry02 (4,55) twice; unmodified controls blocked twice, 8 segment hashes verified. Intervention only; no normal edge promotion. DB16703 events, official51.4% unchanged. Next ordinary event release. See docs/analysis/actor_collision_bit5_control_20261205.md.

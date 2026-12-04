@@ -38,6 +38,37 @@ let selectedFocus=null;
 let selectedPack=null;
 let selectedRouteId=null;
 
+
+const vmDoc=await fetch('./data/vm_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const vmStatusLabels={possible_cfg_path:'静的CFG到達候補',not_reached_in_supported_cfg:'既知文法では未到達',not_vm_entry_anchored:'VMエントリ未対応',entry_bound_unresolved:'エントリ境界未解決',opcode_mismatch_or_unclassified:'命令未分類',ambiguous_decode:'命令境界競合'};
+function vmForTransition(e){
+  const row=vmDoc?.transitions?.[e.transition_id];
+  if(!row)return null;
+  return Object.fromEntries(vmDoc.transition_columns.map((key,i)=>[key,row[i]]));
+}
+function vmInspectTransition(e){
+  return {...e,static_vm_research:vmForTransition(e),static_vm_note:'CFG到達可能性は物語条件・現在地・実行可能性の証明ではありません'};
+}
+function renderVMResearch(m){
+  const host=q('#vmResearchSummary'),panel=q('#abFlagPanel');
+  if(!vmDoc){host.textContent='VM解析データ未収録';panel.hidden=true;return;}
+  const s=vmDoc.summary,counts=vmDoc.actor_condition_by_map[m.config_id]||{};
+  const related=catalogCandidates.filter(e=>e.source_config_id===m.config_id||e.destination_config_id===m.config_id);
+  const matched=related.filter(e=>vmForTransition(e)?.status==='possible_cfg_path').length;
+  const packKey=selectedPack?.replace(/^0x/i,'').toUpperCase(),p=vmDoc.pack_summary[packKey];
+  const lines=['全体: '+s.packs+'パック / '+s.entries.toLocaleString()+'エントリ / '+s.decoded_instruction_sites_entry_weighted.toLocaleString()+'命令位置（エントリ別集計）',
+    'このマップに既存の接続/到着情報がある候補: '+related.length+'件 / CFG到達候補 '+matched+'件',
+    '静的アクター条件: 無条件 '+(counts.confirmed_static_unconditional||0)+' / 既知フラグ・ビット集合 '+((counts.confirmed_static_flag||0)+(counts.confirmed_static_bitset_expression||0))+' / その他 '+(Object.entries(counts).filter(([k])=>!['confirmed_static_unconditional','confirmed_static_flag','confirmed_static_bitset_expression'].includes(k)).reduce((n,[,v])=>n+v,0))];
+  if(p)lines.push('選択スクリプトパック: '+p.entries+'エントリ / 既知文法上の停止理由なし '+p.bounded+' / アクター生成命令位置 '+p.actor_seed_sites+' / 遷移関連命令位置 '+p.transition_opcode_sites);
+  host.textContent=lines.join('\n');
+  panel.hidden=!(m.config_id===vmDoc.ab_actor_alternatives.config_id&&(!selectedPack||selectedPack===vmDoc.ab_actor_alternatives.pack));
+}
+function abPreview(m){
+  if(!vmDoc||m.config_id!==vmDoc.ab_actor_alternatives.config_id||selectedPack&&selectedPack!==vmDoc.ab_actor_alternatives.pack)return [];
+  const v=q('#abFlagState').value;
+  return vmDoc.ab_actor_alternatives.positions.filter(p=>v===''||Number(v)===p.flag_value);
+}
+
 const terrainDoc=await fetch('./data/terrain_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
 const terrainCanvas=q('#terrainCanvas'), terrainStatus=q('#terrainStatus'), terrainInspect=q('#terrainInspect');
 const terrainCache=new Map();
@@ -86,6 +117,7 @@ async function renderTerrain(m){
     for(const e of terrainDoc.observed_obstructions||[]){
       if(e.config_id===m.config_id&&(!selectedPack||selectedPack===e.pack)){ctx.fillStyle='#ff4688';ctx.fillRect(e.x,e.y,1,1);}
     }
+    for(const pos of abPreview(m)){ctx.fillStyle='#bd86ff';ctx.fillRect(pos.xy[0],pos.xy[1],1,1);}
     terrainActive={m,layer,props,ids};terrainCanvas.hidden=false;
   }catch(e){if(epoch===terrainEpoch)terrainStatus.textContent='地形レイヤー読込エラー: '+e.message;}
 }
@@ -111,6 +143,9 @@ function inspectTerrain(ev){
   for(const e of actors)rows.push('配置候補 '+e.record_id+' / '+e.pack_id_hex+' / '+(evaluateActorSpawn(e)===true?'静的出現条件成立':'出現条件未確定')+' (実際の位置ではない)');
   for(const g of guards)rows.push('遷移 '+g.terminal+' / '+g.pack+' → '+g.destination_pack+' Entry '+g.destination_entry+' ('+g.arrival.join(',')+') / '+({normal_runtime_match:'通常操作の確認あり',intervention_only:'RAM介入のみ',static_candidate:'静的候補'}[g.status]));
   for(const e of obstructions)rows.push('実機観測 '+e.pack+' actor slot '+e.slot+' flag '+e.flag+' / 通常解除条件未解明');
+  for(const pos of abPreview(m)){
+    if(pos.xy[0]===x&&pos.xy[1]===y)rows.push('静的配置分岐: $1255 bit7='+pos.flag_value+' / '+pos.site+' / selector '+pos.selector+' (再配置の実行条件は未確定)');
+  }
   terrainInspect.textContent=rows.join('\n');
 }
 stage.addEventListener('click',inspectTerrain);
@@ -834,7 +869,7 @@ async function selectMap(m,focus=null,pack=undefined){
   document.querySelectorAll('.mapButton').forEach(b=>b.classList.toggle('active',b.dataset.id===m.config_id));
   q('#title').textContent=mapDisplayName(m,selectedPack)+(selectedPack?' ['+selectedPack+']':(packs.length>1?' [scene pack unresolved]':''));
   renderMap(m);
-  renderAnalysisEvidence(m);
+  renderAnalysisEvidence(m); renderVMResearch(m);
   renderLocationDialogues(m);
   renderControllerRoutes(m);
   detail.textContent='loading structural layers...';
@@ -938,7 +973,7 @@ async function selectMap(m,focus=null,pack=undefined){
     evidenceHint.textContent = (e.activation_gate?.evaluation === 'unknown' ? '実行条件未確定' : '条件検証済み') + boundaryLabel + measuredNote + cheatNote  + savedReturnNote  + dungeonFloorNote + reverseStairNote + worldBatchNote + sceneWorldReturnNote + pack96ModalReturnNote + pack82DialogueReturnNote + pack60EventReturnNote + researchPosition;
     div.append(evidenceHint);
     div.append(go);
-    div.onclick=()=>{detail.textContent=JSON.stringify(e,null,2);};
+    div.onclick=()=>{detail.textContent=JSON.stringify(vmInspectTransition(e),null,2);};
     edges.append(div);
   }
   // A phase-ambiguous destination is not an executable edge. Present all
@@ -963,8 +998,8 @@ async function selectMap(m,focus=null,pack=undefined){
   for(const e of us){
     const div=document.createElement('div'); div.className='unboundRow';
     const arrival=(e.destination_x!=null&&e.destination_y!=null)?' @ ('+e.destination_x+','+e.destination_y+')':'';
-    div.textContent=(e.destination_pack||'?')+' entry '+(e.destination_entry_id||'?')+arrival+' | '+(e.trigger_type||'transition')+' | '+e.confidence;
-    div.onclick=()=>{detail.textContent=JSON.stringify(e,null,2);};
+    div.textContent=(e.destination_pack||'?')+' entry '+(e.destination_entry_id||'?')+arrival+' | '+(e.trigger_type||'transition')+' | '+e.confidence+(vmForTransition(e)?' | '+vmStatusLabels[vmForTransition(e).status]:'');
+    div.onclick=()=>{detail.textContent=JSON.stringify(vmInspectTransition(e),null,2);};
     unbound.append(div);
   }
   if(!us.length){ const p=document.createElement('div'); p.className='muted'; p.textContent='No destination-bound/source-unresolved rows for this map.'; unbound.append(p); }
@@ -993,4 +1028,5 @@ q('#dialogueCandidatesToggle').addEventListener('change',()=>{
 });
 q('#zoom').addEventListener('input',()=>{applyZoom();if(selectedMap)renderFocus(selectedMap);});
 stage.addEventListener('click',()=>clearDialogue());
+q('#abFlagState').addEventListener('change',()=>{if(selectedMap)renderTerrain(selectedMap);});
 if(world.maps[0])selectMap(world.maps[0]);
