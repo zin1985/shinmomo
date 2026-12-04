@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "kind": "bounded_mr_autonomy_validation",
+  "official_progress_unchanged": 51.4,
+  "confirmed_new_transitions": 0,
+  "scheduler": {
+    "task_id": "shinmomo_sae_bounded_autonomy",
+    "interval_minutes": 60,
+    "max_successful_work_cycles": 12,
+    "max_exploration_trials_per_cycle": 48,
+    "manual_cycles": 3,
+    "timer_cycles": 1,
+    "timer_run_id": "run_a8ac0132-5311-4bba-859e-cc446e373c9b",
+    "timer_started_utc": "2026-12-04T13:44:14.678Z",
+    "timer_finished_utc": "2026-12-04T13:44:19.800Z",
+    "timer_exit_code": 0
+  },
+  "results": [
+    {
+      "cycle": 1,
+      "kind": "reader_caller_probe",
+      "exec_events": 48,
+      "caller": "81:88DC",
+      "resolved": false
+    },
+    {
+      "cycle": 2,
+      "pack": "BD",
+      "target": "CD:6DD3",
+      "attempts": 48,
+      "observed_cells": 55,
+      "best_distance": 22,
+      "verified_segments": 48,
+      "restored": true,
+      "resolved": false
+    },
+    {
+      "cycle": 3,
+      "pack": "B9",
+      "target": "CD:5E60",
+      "attempts": 4,
+      "observed_cells": 1,
+      "verified_segments": 8,
+      "restored": true,
+      "resolved": false,
+      "evidence_sha256": "1e405316f53e54ea6e32b1552dadf00005a03d0727675783b04ddd8233e5fbb5"
+    },
+    {
+      "cycle": 4,
+      "pack": "AB",
+      "target": "CD:30CC",
+      "attempts": 48,
+      "observed_cells": 103,
+      "best_xy": [
+        4,
+        22
+      ],
+      "best_distance": 1,
+      "verified_segments": 48,
+      "restored": true,
+      "resolved": false,
+      "evidence_sha256": "9bbf25b232ad164174d5b8fb2b863f35470eb627c9c0d3bbd80860cd663efd6e"
+    }
+  ],
+  "recovery": {
+    "mock_cases_passed": 6,
+    "duplicate_worker_exit": 2,
+    "live_crash_injection_tested": false,
+    "interrupted_before_receipt_manual_recovery": true
+  },
+  "ai": {
+    "models": [
+      "qwen2.5:3b",
+      "qwen2.5:1.5b"
+    ],
+    "threads_per_model": 2,
+    "paid_api": false,
+    "first_schema_http_400": true,
+    "second_schema_validation_rejected": true,
+    "final_numbered_choice_retest_passed": true,
+    "review_choice": "explore_other_frontier",
+    "analyst_choice": "inspect_movement_constraints",
+    "parser_checks": 3,
+    "advisory_only": true,
+    "evidence_sha256": "2df36240a466ec9cf66a0c53c8bd92e8833822e1610eb20bc1534f1109380a4a"
+  },
+  "local_source_hashes": {
+    "worker_js": "199723ea12b95b0b72b642b0f79992ab9327a3238cecd5a05d8dc14183e26bf3",
+    "recovery_js": "c136aacb0af133f5835cb6ea0f8fd92916b2b470c347529292d9349ab58d0182",
+    "ai_review_js": "39bb3f8f7b8433ac6dc38a3ccb22a5cd5489b23c7290368a3a03573152813fe9"
+  }
+}

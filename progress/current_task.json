@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "08e713847936febb242c269849024d06a71543bd",
+  "base_main_head_verified": "f25479512b4cba9164ef7ab23726145909bc387c",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "Trace actual 0x10 decision consumer with suitable controls; continue BD CD:6DD3 from bd_terrain_01, B9 reverse CD:5E60, AB CD:30CC. MR queue shinmomo-sae registered, runner not yet integrated. See docs/analysis/terrain_attribute_reader_runtime_20261204.md"
+      "action": "MR scheduler shinmomo_sae_bounded_autonomy hourly; AB CD:30CC continuation from q27f8485514c7fbdd, BD from q2a5bfec6ae30537b. Final numbered AI choice adapter needs integrated scheduled test. B9 reverse and CPU bit consumer remain open. See docs/analysis/sae_bounded_autonomy_20261204.md"
     },
     {
       "order": 2,
@@ -690,7 +690,9 @@
     "docs/analysis/terrain_guided_b9_frontier_20261204.md",
     "data/maps/transitions/terrain_guided_b9_frontier_20261204.json",
     "docs/analysis/terrain_attribute_reader_runtime_20261204.md",
-    "data/maps/transitions/terrain_attribute_reader_runtime_20261204.json"
+    "data/maps/transitions/terrain_attribute_reader_runtime_20261204.json",
+    "docs/analysis/sae_bounded_autonomy_20261204.md",
+    "data/maps/transitions/sae_bounded_autonomy_20261204.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -855,11 +857,11 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-04",
-    "description": "Terrain attribute reader C0:D71F / D721 verified in BSNES village movement; 288 instruction events, 8 matching ROM reads. Bit 0x10 decision consumer still open. BD 48 more trials, no transition.",
+    "description": "Bounded MR queue integration, four actual cycles including timer, recovery mock 6/6, live duplicate rejection, final local AI choice adapter standalone PASS. AB 103 cells closest distance1; no new transition.",
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/terrain_attribute_reader_runtime_20261204.md",
-    "derived_data": "data/maps/transitions/terrain_attribute_reader_runtime_20261204.json"
+    "evidence": "docs/analysis/sae_bounded_autonomy_20261204.md",
+    "derived_data": "data/maps/transitions/sae_bounded_autonomy_20261204.json"
   },
   "completed_work_units": [
     {
@@ -1933,6 +1935,14 @@
       "project_percent_unchanged": 51.4,
       "evidence": "docs/analysis/terrain_guided_b9_frontier_20261204.md",
       "derived_data": "data/maps/transitions/terrain_guided_b9_frontier_20261204.json"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "Terrain attribute reader C0:D71F / D721 verified in BSNES village movement; 288 instruction events, 8 matching ROM reads. Bit 0x10 decision consumer still open. BD 48 more trials, no transition.",
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/terrain_attribute_reader_runtime_20261204.md",
+      "derived_data": "data/maps/transitions/terrain_attribute_reader_runtime_20261204.json"
     }
   ]
 }
