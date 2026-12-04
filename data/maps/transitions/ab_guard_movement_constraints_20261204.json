@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "kind": "context_scoped_negative_guard_probe",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "target": {
+    "pack": "AB",
+    "entry": 2,
+    "guard": "CD:30C7",
+    "terminal": "CD:30CC",
+    "xy": [
+      4,
+      23
+    ],
+    "destination_pack": "AC",
+    "destination_entry": 2,
+    "destination_xy": [
+      4,
+      55
+    ],
+    "tileset": 49,
+    "layout": 176,
+    "property_base": "CF:16B8",
+    "metatile": 28,
+    "property": 81
+  },
+  "results": {
+    "completed_cases": 13,
+    "guard_observations": 0,
+    "transition_matches": 0,
+    "adjacent_positions": [
+      [
+        4,
+        22
+      ],
+      [
+        4,
+        24
+      ],
+      [
+        3,
+        23
+      ],
+      [
+        5,
+        23
+      ]
+    ],
+    "restored": true,
+    "north_input_frames": [
+      1,
+      8,
+      72
+    ],
+    "south_input_frames": 20,
+    "east_west_input_frames": 12,
+    "interaction_then_down": true
+  },
+  "comparative_samples": {
+    "AB": {
+      "source": [
+        4,
+        22
+      ],
+      "mode": 5,
+      "property_pointer": "CF:16B8",
+      "w13ba_before": 112,
+      "w13ba_after": 112,
+      "w154f": 0,
+      "w1554": 16,
+      "w1562": 0,
+      "entered": false
+    },
+    "B9": {
+      "source": [
+        59,
+        12
+      ],
+      "mode": 6,
+      "property_pointer": "CF:0DD8",
+      "destination_tile": [
+        60,
+        12
+      ],
+      "destination_metatile": 26,
+      "property": 81,
+      "w13ba_before": 112,
+      "w13ba_after": 113,
+      "w154f": 2,
+      "w1554": 16,
+      "w1562": 0,
+      "entered": true
+    },
+    "note": "Sampled RAM after input batches, not instruction-level proof; candidate $030B/$030D at sample time do not represent target tile; mode and flags are confounded."
+  },
+  "proof_hashes": {
+    "north_and_routes": "e008391a9a1be4aee28fb70ef7a4d9ae18314201251a83c60e45f142f1ec1f31",
+    "south": "17f9bc391423c4ad3a2f7bbffb3d78b396bba7bb03adf77398eed269733fb241",
+    "lateral": "5f915352db1b72e0e07490e786b9150a11494f6535b275926555e877e0c41a76",
+    "ram_compare": "8f35e084c68b7595a59c4f076eb2817ec3d96a36ddc45c8ee0e401ff1aebd09f"
+  },
+  "new_runtime_edges": 0,
+  "official_progress_unchanged": 51.4
+}

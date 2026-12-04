@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-04 AB guard constraint:** 13 bounded cases, all four neighbors of (4,23) reachable, no guard occupancy or AB->AC match. Target property51 also occurs on confirmed B9 stairs. AB sampled $13BA=70/$154F=00 mode5 versus B9 successful $13BA=71/$154F=02 mode6; causal branch not proven. No new edge, 51.4% unchanged. See docs/analysis/ab_guard_movement_constraints_20261204.md.
+
 > **2026-12-04 bounded MR autonomy:** Four successful bounded cycles including actual timer start; 6/6 mock recovery checks, live duplicate launch refused. AB (4,22) one tile from CD:30CC target, 103 observed cells, 48 segment hashes checked. B9 reverse still open. Local numbered AI choice adapter retested successfully after schema errors; advisory only. Hourly schedule, bounded 12 successful cycles. No new transition; 51.4% unchanged. See docs/analysis/sae_bounded_autonomy_20261204.md.
 
 > **2026-12-04 terrain attribute reader runtime:** C0:D47A -> DP D6/D8 -> 80:D71F -> 80:D721/$13BA verified via separate BSNES village Down74 replays (288 exec events, 8/8 canonical ROM reads, no drops). Static bit 0x10 consumers found but direct decision branch not observed in this scene. BD terrain resume 48 trials, 47 cells, distance22 unchanged, no new match. 3/19 candidate matches, 51.4% unchanged. MR queue registered, not autonomous execution. See docs/analysis/terrain_attribute_reader_runtime_20261204.md.

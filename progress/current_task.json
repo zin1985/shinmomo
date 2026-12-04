@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "f25479512b4cba9164ef7ab23726145909bc387c",
+  "base_main_head_verified": "d8570589ab9f9a02fb1335bff85f604afa55ba4c",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "MR scheduler shinmomo_sae_bounded_autonomy hourly; AB CD:30CC continuation from q27f8485514c7fbdd, BD from q2a5bfec6ae30537b. Final numbered AI choice adapter needs integrated scheduled test. B9 reverse and CPU bit consumer remain open. See docs/analysis/sae_bounded_autonomy_20261204.md"
+      "action": "AB CD:30CC guard (4,23) blocked from all four adjacent positions in observed mode5; compare movement-mode dispatch, $13BA and $154F with positive B9 mode6 and AB ordinary floor. MR queued continuations remain; no semantic promotion. See docs/analysis/ab_guard_movement_constraints_20261204.md"
     },
     {
       "order": 2,
@@ -692,7 +692,9 @@
     "docs/analysis/terrain_attribute_reader_runtime_20261204.md",
     "data/maps/transitions/terrain_attribute_reader_runtime_20261204.json",
     "docs/analysis/sae_bounded_autonomy_20261204.md",
-    "data/maps/transitions/sae_bounded_autonomy_20261204.json"
+    "data/maps/transitions/sae_bounded_autonomy_20261204.json",
+    "docs/analysis/ab_guard_movement_constraints_20261204.md",
+    "data/maps/transitions/ab_guard_movement_constraints_20261204.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -857,11 +859,11 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-04",
-    "description": "Bounded MR queue integration, four actual cycles including timer, recovery mock 6/6, live duplicate rejection, final local AI choice adapter standalone PASS. AB 103 cells closest distance1; no new transition.",
+    "description": "AB guard four-neighbor probe 13 cases, no guard occupancy. Same 0x51 property as confirmed B9; sampled movement RAM flags differ. Context-specific negative evidence, no universal impassability.",
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/sae_bounded_autonomy_20261204.md",
-    "derived_data": "data/maps/transitions/sae_bounded_autonomy_20261204.json"
+    "evidence": "docs/analysis/ab_guard_movement_constraints_20261204.md",
+    "derived_data": "data/maps/transitions/ab_guard_movement_constraints_20261204.json"
   },
   "completed_work_units": [
     {
@@ -1943,6 +1945,14 @@
       "project_percent_unchanged": 51.4,
       "evidence": "docs/analysis/terrain_attribute_reader_runtime_20261204.md",
       "derived_data": "data/maps/transitions/terrain_attribute_reader_runtime_20261204.json"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "Bounded MR queue integration, four actual cycles including timer, recovery mock 6/6, live duplicate rejection, final local AI choice adapter standalone PASS. AB 103 cells closest distance1; no new transition.",
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/sae_bounded_autonomy_20261204.md",
+      "derived_data": "data/maps/transitions/sae_bounded_autonomy_20261204.json"
     }
   ]
 }
