@@ -310,3 +310,8 @@ The VM research panel summarizes bounded entry CFG analysis and actor-condition 
 ## Spatial VM research (2026-12-05)
 
 Enable the terrain layer and **座標条件候補を重ねる** to display conditional transition projections. Select **全552件** in the spatial research panel and search ROM address, script pack or configuration ID. The 552 unique terminal sites include 549 existing catalog matches and three additional research sites; 539 have normal/composite map projections, two more have Mode7-only projections (list-only), and eleven are outside all candidate grids. Purple projections are not confirmed source ownership; existing graph edges remain unchanged. Rebuild using the pinned local ROM and retained overnight candidate data with `python tools/python/build_spatial_vm_research.py --rom PATH --night PATH`; test source and public bundle using `python scripts/test_spatial_vm_viewer.py`.
+
+
+## Spatial caller corroboration (2026-12-05)
+
+Spatial research rows now include ROM-backed caller family and projected raw attribute evidence. Entry77 (524 sites) has a terrain low-nibble-change dispatch path; 459 of 468 comparable sites have at least one matching projected attribute. Entry79 (15 sites) matches exact current-pack seed pointers; entry89 (13 sites) has two potential dispatch paths. These strengthen hypotheses, not source ownership. Inspect the candidate details and map-cell text. Rebuild using `python tools/python/build_spatial_caller_research.py --rom PATH`.

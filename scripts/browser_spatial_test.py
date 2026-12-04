@@ -19,6 +19,7 @@ try:
         page.evaluate("""()=>{const s=document.querySelector('#mapStage'),r=s.getBoundingClientRect(),c=document.querySelector('#terrainCanvas');s.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+4.5*r.width/c.width,clientY:r.top+23.5*r.height/c.height}));}""")
         assert "CD:30CC" in page.locator("#terrainInspect").inner_text()
         assert "静的座標条件" in page.locator("#terrainInspect").inner_text()
+        assert "下位4bit一致" in page.locator("#terrainInspect").inner_text()
         page.locator("#spatialScope").select_option("all")
         assert page.locator("#spatialResults details").count()==552
         page.locator("#spatialSearch").fill("CD:2E9B")

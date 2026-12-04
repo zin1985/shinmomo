@@ -70,7 +70,20 @@ function abPreview(m){
 }
 
 const spatialDoc=await fetch('./data/spatial_vm_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
-const spatialRows=(spatialDoc?.rows||[]).map(r=>Object.fromEntries(spatialDoc.columns.map((k,i)=>[k,r[i]])));
+const callerDoc=await fetch('./data/spatial_caller_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const callerByTerminal=new Map((callerDoc?.rows||[]).map(r=>[r[0],Object.fromEntries(callerDoc.columns.map((k,i)=>[k,r[i]]))]));
+const spatialRows=(spatialDoc?.rows||[]).map(r=>({...Object.fromEntries(spatialDoc.columns.map((k,i)=>[k,r[i]])),caller_research:callerByTerminal.get(r[0])||null}));
+function callerNote(g,cid){
+  const c=g.caller_research;if(!c)return '';
+  if(c.caller_family==='terrain_low_nibble_1_dispatch'){
+    const attr=c.projected_attributes.find(a=>a[0]===cid);
+    return ' / 0x77 地形属性変化→81:89A0'+(attr?' / 静的属性 0x'+attr[1]+(c.low_nibble1_configs.includes(cid)?'（下位4bit一致）':'（下位4bit不一致・要調査）'):'');
+  }
+  if(c.caller_family==='current_pack_seed79')return ' / 0x79 現在パックのシード表に一致';
+  if(c.caller_family==='entry89_dispatch_family')return ' / 0x89 呼び出し経路2種';
+  return '';
+}
+
 const spatialLabels={existing_edge_source:'既存リンクの元マップ',observed_dungeon_context:'既存ダンジョン観測文脈',selector_context_only:'初期構成候補・元マップ未証明',multiple_selector_contexts:'複数構成候補・元マップ未証明',selector_context_only_outside_grid:'座標範囲外・元マップ未証明',multiple_selector_contexts_outside_grid:'全構成で座標範囲外',no_selector_context:'構成未特定'};
 function spatialForMap(m){return spatialRows.filter(g=>g.display_configs.includes(m.config_id)&&(!selectedPack||selectedPack==='0x'+g.pack||g.status==='existing_edge_source'));}
 function spatialLine(g){return g.terminal+' / pack '+g.pack+' entry '+g.entry+' / '+g.opcode+' ('+g.rect.join(',')+') → '+g.destination_pack+' entry '+g.destination_entry+' / '+(spatialLabels[g.status]||g.status)+(g.catalog_id?' / '+g.catalog_id:' / 新規カタログ候補');}
@@ -81,8 +94,10 @@ function renderSpatialResearch(m){
   const term=q('#spatialSearch').value.trim().toLowerCase();
   const results=scoped.filter(g=>!term||JSON.stringify(g).toLowerCase().includes(term));
   info.textContent='全552命令位置 / このマップへの投影 '+spatialForMap(m).length+'件 / 一覧 '+results.length+'件（元マップ未証明の候補を含む）';
+  if(callerDoc){const t=callerDoc.summary;info.textContent+=' / 地形条件照合 '+t.terrain77_low_nibble1_match+'/'+t.terrain77_testable+'件一致（静的裏付けのみ）';}
+
   for(const g of results){
-    const d=document.createElement('details'),h=document.createElement('summary'),pre=document.createElement('pre');h.textContent=spatialLine(g);pre.textContent=JSON.stringify(g,null,2);d.append(h,pre);
+    const d=document.createElement('details'),h=document.createElement('summary'),pre=document.createElement('pre');h.textContent=spatialLine(g)+callerNote(g,m.config_id);pre.textContent=JSON.stringify(g,null,2);d.append(h,pre);
     for(const cid of g.display_configs){const btn=document.createElement('button');btn.textContent='投影先 '+cid;btn.onclick=()=>{const m=world.maps.find(x=>x.config_id===cid);if(m){q('#terrainToggle').checked=true;q('#spatialToggle').checked=true;selectMap(m,null,'0x'+g.pack);}};d.append(btn);}
     host.append(d);
   }
@@ -171,7 +186,7 @@ function inspectTerrain(ev){
     if(pos.xy[0]===x&&pos.xy[1]===y)rows.push('静的配置分岐: $1255 bit7='+pos.flag_value+' / '+pos.site+' / selector '+pos.selector+' (再配置の実行条件は未確定)');
   }
   if(q('#spatialToggle').checked)for(const g of spatialForMap(m)){
-    if(x>=g.rect[0]&&x<=g.rect[2]&&y>=g.rect[1]&&y<=g.rect[3])rows.push('静的座標条件: '+spatialLine(g)+' / 実行・現在地は未確定');
+    if(x>=g.rect[0]&&x<=g.rect[2]&&y>=g.rect[1]&&y<=g.rect[3])rows.push('静的座標条件: '+spatialLine(g)+callerNote(g,m.config_id)+' / 実行・現在地は未確定');
   }
   terrainInspect.textContent=rows.join('\n');
 }

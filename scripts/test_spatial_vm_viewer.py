@@ -23,5 +23,13 @@ def check(root):
     assert len(w["maps"])==149 and len(w["transition_edges"])==77 and len(w["transition_candidates"])==1314
     ab=next(r for r in rows if r["terminal"]=="CD:30CC")
     assert ab["rect"]==[4,23,4,23] and ab["prior_dungeon_status"]=="intervention_only"
-    return {"rows":len(rows),"maps":len(counts),"displayable":541,"edges_unchanged":77}
+    c=read(root/"data/spatial_caller_research.json")
+    cs=[dict(zip(c["columns"],r)) for r in c["rows"]]
+    assert {r["terminal"] for r in cs}=={r["terminal"] for r in rows}
+    assert Counter(r["caller_family"] for r in cs)=={"terrain_low_nibble_1_dispatch":524,"current_pack_seed79":15,"entry89_dispatch_family":13}
+    assert sum(bool(r["projected_attributes"]) for r in cs)==468
+    assert sum(bool(r["low_nibble1_configs"]) for r in cs)==459
+    for r in cs:
+        assert r["low_nibble1_configs"]==[cid for cid,a in r["projected_attributes"] if int(a,16)&15==1]
+    return {"rows":len(rows),"maps":len(counts),"displayable":541,"edges_unchanged":77,"terrain77_matches":459}
 if __name__=="__main__":print(json.dumps({"source":check(R/"viewer"),"bundle":check(R/"dist/viewer-site")}))
