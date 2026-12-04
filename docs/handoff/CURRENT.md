@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-04 movement control:** AB ordinary floor Right40 moves 3 tiles, Down40 toward property51 blocked. VM60 sets $154F bit1; isolated 8-run bit1 toggle controls show AB still blocked and B9 still enters regardless of bit1 (not genuine traversal proof). MR timer cycle5 BD64 cells, both numbered-choice models valid. No new edge, 51.4% unchanged. See docs/analysis/movement_flag154f_control_20261204.md.
+
 > **2026-12-04 AB guard constraint:** 13 bounded cases, all four neighbors of (4,23) reachable, no guard occupancy or AB->AC match. Target property51 also occurs on confirmed B9 stairs. AB sampled $13BA=70/$154F=00 mode5 versus B9 successful $13BA=71/$154F=02 mode6; causal branch not proven. No new edge, 51.4% unchanged. See docs/analysis/ab_guard_movement_constraints_20261204.md.
 
 > **2026-12-04 bounded MR autonomy:** Four successful bounded cycles including actual timer start; 6/6 mock recovery checks, live duplicate launch refused. AB (4,22) one tile from CD:30CC target, 103 observed cells, 48 segment hashes checked. B9 reverse still open. Local numbered AI choice adapter retested successfully after schema errors; advisory only. Hourly schedule, bounded 12 successful cycles. No new transition; 51.4% unchanged. See docs/analysis/sae_bounded_autonomy_20261204.md.

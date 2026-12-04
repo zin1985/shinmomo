@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "kind": "isolated_flag_intervention_and_unmodified_floor_control",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "static": {
+    "normal_vm_opcode": "0x60",
+    "table_entry": "C4:8894",
+    "handler": "C4:91CD",
+    "operation": "$154F |= 0x02",
+    "other_consumer": "C1:9641 BIT #$02; chooses $1111 value 0x0F or 0xF0",
+    "note": "Exact runtime role of $1111 not proven; not a universal movement permission bit."
+  },
+  "unmodified_control": {
+    "source_state": "sae_q27f8485514c7fbdd_33",
+    "pack": "AB",
+    "source_xy": [
+      4,
+      22
+    ],
+    "frames": 40,
+    "right_after": [
+      7,
+      22
+    ],
+    "down_after": [
+      4,
+      22
+    ],
+    "right_destination_property": 80,
+    "down_target_property": 81,
+    "report_sha256": "b6bedefd2a70afaeafbfe34c0580353555421e1f8b498708db5ec4160ee903d8"
+  },
+  "intervention": {
+    "address": "WRAM:154F",
+    "mask": 2,
+    "frames": 40,
+    "repeat_per_condition": 2,
+    "records": [
+      {
+        "pack": "AB",
+        "flag": 0,
+        "intervention": false,
+        "guard_samples": 0,
+        "after": [
+          4,
+          22
+        ]
+      },
+      {
+        "pack": "AB",
+        "flag": 2,
+        "intervention": true,
+        "guard_samples": 0,
+        "after": [
+          4,
+          22
+        ]
+      },
+      {
+        "pack": "B9",
+        "flag": 2,
+        "intervention": false,
+        "guard_samples": 33,
+        "after": [
+          60,
+          12
+        ]
+      },
+      {
+        "pack": "B9",
+        "flag": 0,
+        "intervention": true,
+        "guard_samples": 33,
+        "after": [
+          60,
+          12
+        ]
+      }
+    ],
+    "trace_sha256_by_pack": {
+      "AB": "540691b5e20060e9263662c757af53cc2662136c9f0bad8717ef0dd60ac862a9",
+      "B9": "659ecf23c60aa3e0b7830020c53c395265ed2503f39f974fdca951467621004d"
+    },
+    "all_segment_hashes_verified": true,
+    "restored": true,
+    "proof_sha256": "aab03b5f3648cdb3f218ad533ce10dfaa43cefc718e965b8f864237e8374c989",
+    "conclusion": "In these contexts bit1 alone is neither sufficient for AB guard entry nor necessary for B9 guard entry. Not proof about other effects, other bits, full transitions, or all story states."
+  },
+  "autonomy": {
+    "cycle": 5,
+    "pack": "BD",
+    "attempts": 48,
+    "observed_cells": 64,
+    "previous_observed_cells": 55,
+    "best_distance": 22,
+    "verified_segments": 50,
+    "ai_reviews_both_valid": true,
+    "new_matches": 0,
+    "report_sha256": "e157eadd12e4624a9bd4d90dd85c7b81511ff847001d7cb6fe864136db02f21d"
+  },
+  "new_runtime_edges": 0,
+  "official_progress_unchanged": 51.4
+}
