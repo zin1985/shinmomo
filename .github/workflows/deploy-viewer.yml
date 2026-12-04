@@ -11,6 +11,8 @@ on:
       - 'tools/python/crosslink_transition_sources_from_hotspots.py'
       - 'tools/python/crosslink_destination_bounds_for_viewer.py'
       - 'scripts/prepare_public_viewer.py'
+      - 'scripts/test_static_terrain_viewer.py'
+      - 'tools/python/build_static_terrain_research.py'
       - 'data/maps/**'
       - 'data/npc_display/**'
       - 'graphics/static_character_reconstruction/**'
@@ -36,6 +38,8 @@ jobs:
         run: python tools/python/build_structural_world_viewer.py
       - name: Build public viewer bundle
         run: python scripts/prepare_public_viewer.py
+      - name: Validate static terrain research
+        run: python scripts/test_static_terrain_viewer.py
       - name: Validate viewer
         run: |
           VIEWER_JS=$(python -c "import json; print(json.load(open('dist/viewer-site/bundle-manifest.json'))['viewer_script'])")

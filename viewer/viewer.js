@@ -38,6 +38,84 @@ let selectedFocus=null;
 let selectedPack=null;
 let selectedRouteId=null;
 
+const terrainDoc=await fetch('./data/terrain_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const terrainCanvas=q('#terrainCanvas'), terrainStatus=q('#terrainStatus'), terrainInspect=q('#terrainInspect');
+const terrainCache=new Map();
+let terrainEpoch=0, terrainActive=null;
+const terrainLabels={'40':'障害物候補','50':'通常床候補','51':'特殊地形候補'};
+const terrainColors={'40':[187,68,76,125],'50':[33,166,116,110],'51':[255,184,30,225]};
+const terrainDefault=[124,139,160,155];
+function terrainGuards(m){
+  return (terrainDoc?.dungeon_guards||[]).filter(g=>g.config_id===m.config_id&&(!selectedPack||g.pack===selectedPack));
+}
+async function renderTerrain(m){
+  const epoch=++terrainEpoch;
+  terrainActive=null;terrainCanvas.hidden=true;terrainInspect.textContent='座標をクリックして調査';
+  if(!terrainDoc){terrainStatus.textContent='地形属性データ未収録';return;}
+  const conf=terrainDoc.configs[m.config_id];
+  if(!conf||conf.status!=='rom_join_verified'){terrainStatus.textContent='Mode 7 / 未検証: 通常マップの通行属性を適用しません';return;}
+  const layer=terrainDoc.layers[conf.layer];
+  terrainStatus.textContent='ROM照合済み '+(layer.width*layer.height).toLocaleString()+'マス / 通常床候補の連結領域 '+layer.floor_components+' / 最大 '+layer.largest_floor_component.toLocaleString()+'マス。通行可否は仮説。';
+  if(!q('#terrainToggle').checked)return;
+  try{
+    if(!terrainCache.has(conf.layer)){
+      const res=await fetch('./data/'+conf.layer);if(!res.ok)throw Error('layer HTTP '+res.status);
+      const d=await res.json();if(d.metatile_width!==layer.width||d.metatile_height!==layer.height||d.metatile_ids.length!==layer.width*layer.height)throw Error('layer size mismatch');
+      terrainCache.set(conf.layer,d.metatile_ids);
+    }
+    if(epoch!==terrainEpoch||selectedMap!==m||!q('#terrainToggle').checked)return;
+    const ids=terrainCache.get(conf.layer),props=terrainDoc.tileset_properties[conf.tileset];
+    terrainCanvas.width=layer.width;terrainCanvas.height=layer.height;
+    const ctx=terrainCanvas.getContext('2d'),img=ctx.createImageData(layer.width,layer.height);
+    for(let i=0;i<ids.length;i++){
+      const a=props[String(ids[i])],c=terrainColors[a]||terrainDefault;img.data.set(c,i*4);
+    }
+    ctx.putImageData(img,0,0);
+    // Redrawn markers do not create map edges. Pack/phase status remains explicit.
+    for(const g of terrainGuards(m)){
+      const [x0,y0,x1,y1]=g.rect;
+      ctx.fillStyle=g.status==='normal_runtime_match'?'#21e8ff':g.status==='intervention_only'?'#ff8a36':'#ffe56e';
+      ctx.fillRect(x0,y0,x1-x0+1,y1-y0+1);
+    }
+    for(const e of sceneActors(m)){
+      const x=e.grid_x_seed,y=e.grid_y_seed;
+      if(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<layer.width&&y>=0&&y<layer.height){
+        ctx.fillStyle=evaluateActorSpawn(e)===true?'#bd86ff':'#9470b4';ctx.fillRect(x,y,1,1);
+      }
+    }
+    for(const e of terrainDoc.observed_obstructions||[]){
+      if(e.config_id===m.config_id&&(!selectedPack||selectedPack===e.pack)){ctx.fillStyle='#ff4688';ctx.fillRect(e.x,e.y,1,1);}
+    }
+    terrainActive={m,layer,props,ids};terrainCanvas.hidden=false;
+  }catch(e){if(epoch===terrainEpoch)terrainStatus.textContent='地形レイヤー読込エラー: '+e.message;}
+}
+function inspectTerrain(ev){
+  if(!terrainActive||!q('#terrainToggle').checked)return;
+  if(ev.target!==stage&&ev.target!==mapImage)return;
+  const {m,layer,props,ids}=terrainActive;
+  const box=stage.getBoundingClientRect(),x=Math.floor((ev.clientX-box.left)/box.width*layer.width),y=Math.floor((ev.clientY-box.top)/box.height*layer.height);
+  if(x<0||x>=layer.width||y<0||y>=layer.height)return;
+  const mid=ids[y*layer.width+x],attr=props[String(mid)];
+  const actors=sceneActors(m).filter(e=>e.grid_x_seed===x&&e.grid_y_seed===y);
+  const guards=terrainGuards(m).filter(g=>x>=g.rect[0]&&x<=g.rect[2]&&y>=g.rect[1]&&y<=g.rect[3]);
+  const obstructions=(terrainDoc.observed_obstructions||[]).filter(e=>e.config_id===m.config_id&&e.x===x&&e.y===y&&(!selectedPack||selectedPack===e.pack));
+  const rows=['('+x+','+y+') metatile '+mid+' / 属性 0x'+(attr||'??')+' / '+(terrainLabels[attr]||'意味未確定')+' / '+layer.property_base];
+  for(const h of mapHotspots(m)){
+    if(x>=h.source_grid_x&&x<h.source_grid_x+h.source_width&&y>=h.source_grid_y&&y<h.source_grid_y+h.source_height)
+      rows.push('既存の発火範囲 '+h.trigger_addr+' / '+h.confidence+' / 現在の成立条件は未確定');
+  }
+  for(const a of mapArrivals(m)){
+    if(a.grid_x===x&&a.grid_y===y)rows.push('既存の到着点 '+a.arrival_id+' / '+(a.destination_packs||[]).join(',')+' / '+(a.confidence_classes||[]).join(','));
+  }
+
+  for(const e of actors)rows.push('配置候補 '+e.record_id+' / '+e.pack_id_hex+' / '+(evaluateActorSpawn(e)===true?'静的出現条件成立':'出現条件未確定')+' (実際の位置ではない)');
+  for(const g of guards)rows.push('遷移 '+g.terminal+' / '+g.pack+' → '+g.destination_pack+' Entry '+g.destination_entry+' ('+g.arrival.join(',')+') / '+({normal_runtime_match:'通常操作の確認あり',intervention_only:'RAM介入のみ',static_candidate:'静的候補'}[g.status]));
+  for(const e of obstructions)rows.push('実機観測 '+e.pack+' actor slot '+e.slot+' flag '+e.flag+' / 通常解除条件未解明');
+  terrainInspect.textContent=rows.join('\n');
+}
+stage.addEventListener('click',inspectTerrain);
+
+
 const staticActors=world.entities.filter(e=>e.entity_type==='static_actor_candidate');
 const catalogEdges=world.transition_edges||[];
 const catalogCandidates=world.transition_candidates||[];
@@ -738,7 +816,7 @@ function renderMap(m){
     mapImage.hidden=true; mapImage.removeAttribute('src');
     q('#assetStatus').textContent='canonical assets disabled for this profile';
   }
-  renderHotspots(m); renderArrivals(m); renderActors(m); renderControllerTrail(m); renderFocus(m); applyZoom();
+  renderHotspots(m); renderArrivals(m); renderActors(m); renderControllerTrail(m); renderFocus(m); applyZoom(); renderTerrain(m);
 }
 
 function renderAnalysisEvidence(m){ const actors=sceneActorCandidates(m), visible=sceneActors(m), dialogues=visible.flatMap(e=>(e.dialogue_refs||[]).map(id=>dialogueById.get(id)).filter(Boolean)), unresolved=dialogues.filter(d=>d.condition_status==="predicate_unresolved_static"||d.branch_selection_policy==="preserve_all_candidates_until_state_resolved"), conditional=actors.filter(e=>(e.spawn_condition||{}).visibility_when_state_unknown==="candidate"), hotspots=mapHotspots(m), arrivals=mapArrivals(m), related=catalogEdges.filter(e=>e.source_config_id===m.config_id||e.destination_config_id===m.config_id); const cards=[["Scene / pack",selectedPack||"unresolved",mapActorPacks(m).length+" actor pack(s)",selectedPack?"confidenceConfirmed":"confidenceUnresolved"],["NPC actors",String(visible.length),conditional.length+" conditional/unresolved",conditional.length?"confidenceCandidate":"confidenceConfirmed"],["Dialogue",String(dialogues.length),unresolved.length+" unresolved branch(es)",unresolved.length?"confidenceUnresolved":"confidenceConfirmed"],["Transitions",String(related.length),hotspots.length+" hotspots / "+arrivals.length+" arrivals",related.length?"confidenceConfirmed":"confidenceCandidate"]]; const host=q("#analysisSummary"); host.replaceChildren(); for(const [title,value,note,cls] of cards){const d=document.createElement("div"),st=document.createElement("strong"),sm=document.createElement("small");d.className="analysisCard "+cls;st.textContent=title+": "+value;sm.textContent=note;d.append(st,sm);host.append(d);} q("#analysisDetail").textContent=JSON.stringify({map_config_id:m.config_id,active_scene_pack:selectedPack,available_actor_packs:mapActorPacks(m),evidence:{opcode59_coordinate_binding:"statically confirmed for opcode 0x59 actor renderer",actor_seed_position_audit:audit,active_actor_count:visible.length,conditional_actor_candidates:conditional.map(e=>({record_id:e.record_id,selector_hex:e.selector_hex,spawn_condition:e.spawn_condition})),dialogue_branch_count:dialogues.length,unresolved_dialogue_branches:unresolved.map(d=>({id:d.dialogue_sequence_id,condition_status:d.condition_status,policy:d.branch_selection_policy,event_source:d.event_source})),source_transition_hotspots:hotspots,transition_arrivals:arrivals,bound_transition_edges:related},interpretation_rule:"confirmed evidence and unresolved candidates are displayed separately; unresolved state is never promoted to current game state"},null,2); }
@@ -904,7 +982,7 @@ for(const m of world.maps){
   b.textContent=mapDisplayName(m)+(count?` [A:${count}]`:'')+(dialogueCount?` [D:${dialogueCount}]`:'')+(locationDialogueCount?` [L:${locationDialogueCount}]`:'')+(hotspots?` [H:${hotspots}]`:'')+(arrivals?` [T:${arrivals}]`:'')+(routeCount?` [R:${routeCount}]`:'');
   b.onclick=()=>selectMap(m); list.append(b);
 }
-for(const id of ['transitionsToggle','actorsToggle','arrivalsToggle','labelsToggle','gridToggle','routesToggle','profile']){
+for(const id of ['transitionsToggle','actorsToggle','arrivalsToggle','labelsToggle','gridToggle','routesToggle','terrainToggle','profile']){
   q('#'+id).addEventListener('change',()=>selectedMap&&(id==='transitionsToggle'?selectMap(selectedMap,selectedFocus,selectedPack):renderMap(selectedMap)));
 }
 q('#scenePack').addEventListener('change',()=>{

@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "5ab9b5be3919c543b04498d5966b8422cabb6dcc",
+  "base_main_head_verified": "4c98efd4a73804c3b4c446094f150a88997887dd",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "Identify AB actor8 creation, interaction script and story-condition release. Isolated $0721 bit5 intervention matched AC entry02 (4,55), but normal traversal unproved. Add actor occupancy to search ranking. See docs/analysis/actor_collision_bit5_control_20261205.md"
+      "action": "Prioritize bulk static event VM control-flow and actor spawn/release predicates; Mode7 property decoding. Use MR only for unresolved semantics/targeted verification. Viewer terrain overlay covers 144 normal configs. See docs/analysis/static_terrain_viewer_batch_20261205.md"
     },
     {
       "order": 2,
@@ -702,7 +702,9 @@
     "docs/analysis/movement_commit_gate_20261205.md",
     "data/maps/transitions/movement_commit_gate_20261205.json",
     "docs/analysis/actor_collision_bit5_control_20261205.md",
-    "data/maps/transitions/actor_collision_bit5_control_20261205.json"
+    "data/maps/transitions/actor_collision_bit5_control_20261205.json",
+    "docs/analysis/static_terrain_viewer_batch_20261205.md",
+    "viewer/data/terrain_research.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -867,12 +869,11 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-05",
-    "description": "Direction mask producer and village actor collision proven; AB actor8 occupies guard; isolated bit5 control caused predicted AB->AC transition twice, unmodified controls blocked. Not normal route proof.",
+    "description": "ROM-backed bulk normal-map terrain join 144/144, 657664 cells, 817 actor seeds, 11 hotspot/354 arrival joins, 19 guard annotations; viewer overlay and browser test PASS. No new graph edge.",
     "new_runtime_edges": 0,
-    "intervention_only_matches": 1,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/actor_collision_bit5_control_20261205.md",
-    "derived_data": "data/maps/transitions/actor_collision_bit5_control_20261205.json"
+    "evidence": "docs/analysis/static_terrain_viewer_batch_20261205.md",
+    "derived_data": "viewer/data/terrain_research.json"
   },
   "completed_work_units": [
     {
@@ -1994,6 +1995,15 @@
       "project_percent_unchanged": 51.4,
       "evidence": "docs/analysis/movement_commit_gate_20261205.md",
       "derived_data": "data/maps/transitions/movement_commit_gate_20261205.json"
+    },
+    {
+      "date": "2026-12-05",
+      "description": "Direction mask producer and village actor collision proven; AB actor8 occupies guard; isolated bit5 control caused predicted AB->AC transition twice, unmodified controls blocked. Not normal route proof.",
+      "new_runtime_edges": 0,
+      "intervention_only_matches": 1,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/actor_collision_bit5_control_20261205.md",
+      "derived_data": "data/maps/transitions/actor_collision_bit5_control_20261205.json"
     }
   ]
 }

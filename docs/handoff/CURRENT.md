@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-05 static viewer batch:** 144 normal configs /657664 cells exact ROM layout match, 817 actor seed/11 hotspot/354 arrival/19 guard joins; Mode7 5 separate. Viewer research overlay and cell inspector, source+bundle tests and Chrome PASS. 149/77/1314 unchanged; no new confirmed graph edge. Prioritize static VM/actor gates. See docs/analysis/static_terrain_viewer_batch_20261205.md.
+
 > **2026-12-05 actor collision:** $1554 mask producer 81:84F8, direction values and 81:B14F actor lookup verified in BSNES. AB (4,23) occupied by slot8 flags10, $154B=0F. Isolated $0721 bit5 10->30 allowed CD:30CC candidate -> AC entry02 (4,55) twice; unmodified controls blocked twice, 8 segment hashes verified. Intervention only; no normal edge promotion. DB16703 events, official51.4% unchanged. Next ordinary event release. See docs/analysis/actor_collision_bit5_control_20261205.md.
 
 > **2026-12-05 movement start gate:** BSNES village same-state controls: 81:84C2 Down fallthrough4/Up skip20; direction mask BNE 81:8794 Down taken4/Up taken0. 81:9A61/9A73 coordinate stores and four Y steps confirmed; Up zero XY writes. 4603 opcode matches, zero drops, separate replays. DB14500 events. Direct dungeon proof still open; no new edge, 51.4% unchanged. See docs/analysis/movement_commit_gate_20261205.md.
