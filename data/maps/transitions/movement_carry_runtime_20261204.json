@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "kind": "movement_property_carry_runtime",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "static": {
+    "routine": "81:88C2",
+    "reader_call": "81:88DC",
+    "clear_path": "81:8909 CLC",
+    "set_path": "81:8911 SEC or 81:8919 SEC",
+    "result_store": "81:891A",
+    "return": "81:891E RTL",
+    "caller": "81:8889 JSL",
+    "branch": "81:888E BCS",
+    "taken": "81:88B6",
+    "fallthrough": "81:8890",
+    "note": "Branch determines further property sampling path, not by itself a proven universal player movement permission."
+  },
+  "runtime": {
+    "core": "BSNES",
+    "baseline": "bsnes_village_loaded_20261204",
+    "buttons": "Left",
+    "frames": 74,
+    "events": 3010,
+    "opcode_matches": 3010,
+    "dropped": 0,
+    "complete_returns": 54,
+    "carry_clear": 16,
+    "carry_set": 38,
+    "branch_taken": 38,
+    "branch_fallthrough": 8,
+    "restored": true,
+    "trace_sha256": "b87a6a08ed98bb281dfa9e39045cfe6975434a3f6bd14a6a9df5667a33ef6d2c",
+    "proof_sha256": "8a8880a605b61820740c7dc0e386ea58a7a72a545f08ba86485c58c4ade0d7b1"
+  },
+  "legacy_control": {
+    "core": "Snes9x",
+    "baseline": "sae_b9_terrain_01_78",
+    "buttons": "Right",
+    "frames": 120,
+    "registered_hooks": 35,
+    "events": 0,
+    "after_pack": "B9",
+    "after_entry": 9,
+    "after_xy": [
+      108,
+      12
+    ],
+    "trace_sha256": "ff38ea238c987abb74751784ef928f2df8986fb816807ebf0dbbf82fb32d7928",
+    "restored": true,
+    "interpretation": "Existing hook setup failed to deliver events despite known transition; not proof of absent execution."
+  },
+  "db": {
+    "events": 5901,
+    "captures": 39,
+    "complete": 36,
+    "truncated": 3,
+    "rom_read_matches": 284,
+    "rom_read_mismatches": 0,
+    "distinct_cpu_addresses": 229,
+    "integrity": "ok"
+  },
+  "new_runtime_edges": 0,
+  "official_progress_unchanged": 51.4
+}

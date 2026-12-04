@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-04 movement property carry:** BSNES village Left74: 3010 opcode bytes match, 54 returns (CLC16/SEC38), 81:888E BCS taken38/fallthrough8, no drops. Property sampling branch verified, not universal movement permission. Snes9x B9 transition positive control had zero events despite 35 registered hooks; dungeon direct proof unavailable. DB5901 events; 51.4% unchanged. See docs/analysis/movement_carry_runtime_20261204.md.
+
 > **2026-12-04 movement control:** AB ordinary floor Right40 moves 3 tiles, Down40 toward property51 blocked. VM60 sets $154F bit1; isolated 8-run bit1 toggle controls show AB still blocked and B9 still enters regardless of bit1 (not genuine traversal proof). MR timer cycle5 BD64 cells, both numbered-choice models valid. No new edge, 51.4% unchanged. See docs/analysis/movement_flag154f_control_20261204.md.
 
 > **2026-12-04 AB guard constraint:** 13 bounded cases, all four neighbors of (4,23) reachable, no guard occupancy or AB->AC match. Target property51 also occurs on confirmed B9 stairs. AB sampled $13BA=70/$154F=00 mode5 versus B9 successful $13BA=71/$154F=02 mode6; causal branch not proven. No new edge, 51.4% unchanged. See docs/analysis/ab_guard_movement_constraints_20261204.md.
