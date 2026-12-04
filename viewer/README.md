@@ -305,3 +305,8 @@ Toggle **静的地形・遷移候補** to inspect ROM-backed attributes and hypo
 ## Static VM census (2026-12-05)
 
 The VM research panel summarizes bounded entry CFG analysis and actor-condition coverage. Unbound transition rows now expose static path status and detailed entry/blocker information. These are research paths, not runtime or source-map proofs. The AB map additionally allows a research-only preview of the two actor seed placements controlled by $1255 bit7. Rebuild locally with `python tools/python/build_static_vm_research.py --rom PATH`; after preparing the public bundle run `python scripts/test_static_vm_viewer.py`.
+
+
+## Spatial VM research (2026-12-05)
+
+Enable the terrain layer and **座標条件候補を重ねる** to display conditional transition projections. Select **全552件** in the spatial research panel and search ROM address, script pack or configuration ID. The 552 unique terminal sites include 549 existing catalog matches and three additional research sites; 539 have normal/composite map projections, two more have Mode7-only projections (list-only), and eleven are outside all candidate grids. Purple projections are not confirmed source ownership; existing graph edges remain unchanged. Rebuild using the pinned local ROM and retained overnight candidate data with `python tools/python/build_spatial_vm_research.py --rom PATH --night PATH`; test source and public bundle using `python scripts/test_spatial_vm_viewer.py`.

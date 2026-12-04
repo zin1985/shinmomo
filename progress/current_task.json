@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "741e52d197678738dd4054dd82b83032917330b4",
+  "base_main_head_verified": "174c0939d0a7e2e667e06b1a1a67de97b4c30e84",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "Resolve high-frequency A0 return/unknown opcode blockers, AB flag7F A1 handler and reinitialization timing, Mode7 attribute and source ownership. Static first; targeted MR validation only. See docs/analysis/static_vm_census_viewer_20261205.md"
+      "action": "Resolve active source ownership with VM caller/context; prioritize A0 CB:6B79/CB:6BA6 return semantics, AB ordinary release, Mode7 separate. See docs/analysis/spatial_vm_viewer_20261205.md"
     },
     {
       "order": 2,
@@ -706,7 +706,9 @@
     "docs/analysis/static_terrain_viewer_batch_20261205.md",
     "viewer/data/terrain_research.json",
     "docs/analysis/static_vm_census_viewer_20261205.md",
-    "viewer/data/vm_research.json"
+    "viewer/data/vm_research.json",
+    "docs/analysis/spatial_vm_viewer_20261205.md",
+    "viewer/data/spatial_vm_research.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -871,11 +873,11 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-05",
-    "description": "Bulk VM CFG census 230 packs/8039 entries/45468 instruction positions, 1220/1314 candidate paths; AB actor placement flag7F ($1255 bit7) exact alternate branch; viewer preview and Chrome test PASS.",
+    "description": "552 ROM-checked conditional transition sites, 549 catalog joins, three additional research sites, 541 in-grid projections across 57 configs (539 on normal/composite; Mode7-only list). Spatial viewer overlay/search/inspector and browser test PASS. No graph promotions.",
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/static_vm_census_viewer_20261205.md",
-    "derived_data": "viewer/data/vm_research.json"
+    "evidence": "docs/analysis/spatial_vm_viewer_20261205.md",
+    "derived_data": "viewer/data/spatial_vm_research.json"
   },
   "completed_work_units": [
     {
@@ -2014,6 +2016,14 @@
       "project_percent_unchanged": 51.4,
       "evidence": "docs/analysis/static_terrain_viewer_batch_20261205.md",
       "derived_data": "viewer/data/terrain_research.json"
+    },
+    {
+      "date": "2026-12-05",
+      "description": "Bulk VM CFG census 230 packs/8039 entries/45468 instruction positions, 1220/1314 candidate paths; AB actor placement flag7F ($1255 bit7) exact alternate branch; viewer preview and Chrome test PASS.",
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/static_vm_census_viewer_20261205.md",
+      "derived_data": "viewer/data/vm_research.json"
     }
   ]
 }

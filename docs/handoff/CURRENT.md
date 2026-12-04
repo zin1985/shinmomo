@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-05 spatial VM viewer:** overnight 12/12, 552 unique terminal sites ROM verified; 549 exact catalog joins, 3 new research sites. 541 in-grid candidates/57 configs (539 normal/composite projections/55 configs; Mode7 2 list-only), 11 outside grid. Source provenance separate; 77 edges/1314 candidates unchanged. Local browser/integrity/15 route tests PASS. See docs/analysis/spatial_vm_viewer_20261205.md.
+
 > **2026-12-05 static VM census:** 230 packs, 8039 entries, 45468 entry-weighted instruction positions; 5756 no blocker /2283 partial, 492 unparsed headers. 1220/1314 candidate CFG paths, no new edge. AB exact placement branch flag7F ($1255 bit7): (4,23) if zero, (3,23) otherwise; CD:3163 A1 reference, ordinary trigger unresolved. Viewer VM summary and research preview, local Chrome PASS. See docs/analysis/static_vm_census_viewer_20261205.md.
 
 > **2026-12-05 static viewer batch:** 144 normal configs /657664 cells exact ROM layout match, 817 actor seed/11 hotspot/354 arrival/19 guard joins; Mode7 5 separate. Viewer research overlay and cell inspector, source+bundle tests and Chrome PASS. 149/77/1314 unchanged; no new confirmed graph edge. Prioritize static VM/actor gates. See docs/analysis/static_terrain_viewer_batch_20261205.md.

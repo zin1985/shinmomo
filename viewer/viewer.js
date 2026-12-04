@@ -69,6 +69,25 @@ function abPreview(m){
   return vmDoc.ab_actor_alternatives.positions.filter(p=>v===''||Number(v)===p.flag_value);
 }
 
+const spatialDoc=await fetch('./data/spatial_vm_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const spatialRows=(spatialDoc?.rows||[]).map(r=>Object.fromEntries(spatialDoc.columns.map((k,i)=>[k,r[i]])));
+const spatialLabels={existing_edge_source:'既存リンクの元マップ',observed_dungeon_context:'既存ダンジョン観測文脈',selector_context_only:'初期構成候補・元マップ未証明',multiple_selector_contexts:'複数構成候補・元マップ未証明',selector_context_only_outside_grid:'座標範囲外・元マップ未証明',multiple_selector_contexts_outside_grid:'全構成で座標範囲外',no_selector_context:'構成未特定'};
+function spatialForMap(m){return spatialRows.filter(g=>g.display_configs.includes(m.config_id)&&(!selectedPack||selectedPack==='0x'+g.pack||g.status==='existing_edge_source'));}
+function spatialLine(g){return g.terminal+' / pack '+g.pack+' entry '+g.entry+' / '+g.opcode+' ('+g.rect.join(',')+') → '+g.destination_pack+' entry '+g.destination_entry+' / '+(spatialLabels[g.status]||g.status)+(g.catalog_id?' / '+g.catalog_id:' / 新規カタログ候補');}
+function renderSpatialResearch(m){
+  const host=q('#spatialResults'),info=q('#spatialSummary');host.replaceChildren();
+  if(!spatialDoc){info.textContent='座標条件データ未収録';return;}
+  const scoped=q('#spatialScope').value==='map'?spatialForMap(m):spatialRows;
+  const term=q('#spatialSearch').value.trim().toLowerCase();
+  const results=scoped.filter(g=>!term||JSON.stringify(g).toLowerCase().includes(term));
+  info.textContent='全552命令位置 / このマップへの投影 '+spatialForMap(m).length+'件 / 一覧 '+results.length+'件（元マップ未証明の候補を含む）';
+  for(const g of results){
+    const d=document.createElement('details'),h=document.createElement('summary'),pre=document.createElement('pre');h.textContent=spatialLine(g);pre.textContent=JSON.stringify(g,null,2);d.append(h,pre);
+    for(const cid of g.display_configs){const btn=document.createElement('button');btn.textContent='投影先 '+cid;btn.onclick=()=>{const m=world.maps.find(x=>x.config_id===cid);if(m){q('#terrainToggle').checked=true;q('#spatialToggle').checked=true;selectMap(m,null,'0x'+g.pack);}};d.append(btn);}
+    host.append(d);
+  }
+}
+
 const terrainDoc=await fetch('./data/terrain_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
 const terrainCanvas=q('#terrainCanvas'), terrainStatus=q('#terrainStatus'), terrainInspect=q('#terrainInspect');
 const terrainCache=new Map();
@@ -102,6 +121,11 @@ async function renderTerrain(m){
       const a=props[String(ids[i])],c=terrainColors[a]||terrainDefault;img.data.set(c,i*4);
     }
     ctx.putImageData(img,0,0);
+    if(q('#spatialToggle').checked)for(const g of spatialForMap(m)){
+      const [x0,y0,x1,y1]=g.rect;
+      ctx.fillStyle=g.status==='existing_edge_source'?'#63dbe9':'#c89cff';
+      ctx.fillRect(x0,y0,x1-x0+1,y1-y0+1);
+    }
     // Redrawn markers do not create map edges. Pack/phase status remains explicit.
     for(const g of terrainGuards(m)){
       const [x0,y0,x1,y1]=g.rect;
@@ -145,6 +169,9 @@ function inspectTerrain(ev){
   for(const e of obstructions)rows.push('実機観測 '+e.pack+' actor slot '+e.slot+' flag '+e.flag+' / 通常解除条件未解明');
   for(const pos of abPreview(m)){
     if(pos.xy[0]===x&&pos.xy[1]===y)rows.push('静的配置分岐: $1255 bit7='+pos.flag_value+' / '+pos.site+' / selector '+pos.selector+' (再配置の実行条件は未確定)');
+  }
+  if(q('#spatialToggle').checked)for(const g of spatialForMap(m)){
+    if(x>=g.rect[0]&&x<=g.rect[2]&&y>=g.rect[1]&&y<=g.rect[3])rows.push('静的座標条件: '+spatialLine(g)+' / 実行・現在地は未確定');
   }
   terrainInspect.textContent=rows.join('\n');
 }
@@ -869,7 +896,7 @@ async function selectMap(m,focus=null,pack=undefined){
   document.querySelectorAll('.mapButton').forEach(b=>b.classList.toggle('active',b.dataset.id===m.config_id));
   q('#title').textContent=mapDisplayName(m,selectedPack)+(selectedPack?' ['+selectedPack+']':(packs.length>1?' [scene pack unresolved]':''));
   renderMap(m);
-  renderAnalysisEvidence(m); renderVMResearch(m);
+  renderAnalysisEvidence(m); renderVMResearch(m); renderSpatialResearch(m);
   renderLocationDialogues(m);
   renderControllerRoutes(m);
   detail.textContent='loading structural layers...';
@@ -1028,5 +1055,8 @@ q('#dialogueCandidatesToggle').addEventListener('change',()=>{
 });
 q('#zoom').addEventListener('input',()=>{applyZoom();if(selectedMap)renderFocus(selectedMap);});
 stage.addEventListener('click',()=>clearDialogue());
+q('#spatialToggle').addEventListener('change',()=>{if(selectedMap)renderTerrain(selectedMap);});
+q('#spatialScope').addEventListener('change',()=>{if(selectedMap)renderSpatialResearch(selectedMap);});
+q('#spatialSearch').addEventListener('input',()=>{if(selectedMap)renderSpatialResearch(selectedMap);});
 q('#abFlagState').addEventListener('change',()=>{if(selectedMap)renderTerrain(selectedMap);});
 if(world.maps[0])selectMap(world.maps[0]);

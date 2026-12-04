@@ -13,6 +13,8 @@ on:
       - 'scripts/prepare_public_viewer.py'
       - 'scripts/test_static_terrain_viewer.py'
       - 'scripts/test_static_vm_viewer.py'
+      - 'scripts/test_spatial_vm_viewer.py'
+      - 'tools/python/build_spatial_vm_research.py'
       - 'tools/python/build_static_vm_research.py'
       - 'tools/python/build_static_terrain_research.py'
       - 'data/maps/**'
@@ -40,6 +42,8 @@ jobs:
         run: python tools/python/build_structural_world_viewer.py
       - name: Build public viewer bundle
         run: python scripts/prepare_public_viewer.py
+      - name: Validate spatial VM research
+        run: python scripts/test_spatial_vm_viewer.py
       - name: Validate static VM research
         run: python scripts/test_static_vm_viewer.py
       - name: Validate static terrain research
