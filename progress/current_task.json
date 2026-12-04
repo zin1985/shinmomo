@@ -2,11 +2,11 @@
   "schema_version": 1,
   "project": "Shin Momotarou Densetsu reverse engineering",
   "repository": "zin1985/shinmomo",
-  "updated_at": "2026-10-11",
+  "updated_at": "2026-12-04",
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "f50de56a28f3ea5b32bbd290a41663dd73a01485",
+  "base_main_head_verified": "75469c2e97d344a2b9b526fb9fc7e8b44b6b7654",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -413,6 +413,14 @@
         "data/maps/rendered/dungeon_tileset_30/index.json",
         "data/maps/rendered/dungeon_tileset_37/index.json"
       ]
+    },
+    {
+      "item": "Static three-dungeon frontier: 19 existing terminal 56 candidates joined to source guards and destination conditional coordinate setters, 17 previously blank XY operands recovered; none of the guards observed in prior 24 routes. Runtime activation unproven.",
+      "evidence": [
+        "docs/analysis/dungeon_three_pack_static_frontier_20261204.md",
+        "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
+        "tools/python/audit_three_dungeon_static_frontier.py"
+      ]
     }
   ],
   "observed_not_yet_promoted": [
@@ -455,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "From verified 24 route ends branch into additional dungeon corridors and stair tiles; promote only actual different-pack transitions to Viewer edges."
+      "action": "Safely restore isolated hidden BizHawk and replay B9 route 4 ending (58,28); test real Down toward (58,29), then verify same-pack reload and conditional arrival (106,29), reverse guard, stable XY and phase. Continue BD rectangle [4,54,6,56], BD (23,59), AB (4,23) and other previously unvisited branches; promote only actual different-pack transitions to Viewer edges. See docs/analysis/dungeon_three_pack_static_frontier_20261204.md"
     },
     {
       "order": 2,
@@ -533,7 +541,8 @@
     "Do not use noncanonical ROMs or commit ROM bytes.",
     "Do not infer entry02 arrival XY from same-config or neighboring-pack XY.",
     "Do not silently resolve event-gap 11-vs-10 discrepancy.",
-    "Do not clean, reset or overwrite parallel dirty worktrees."
+    "Do not clean, reset or overwrite parallel dirty worktrees.",
+    "Do not treat 19 static terminal 56 guards or 17 conditional arrival operands as new runtime edges; no prior 24-route observation intersects these guards. Same-pack reload must be tested via phase/XY, not only pack switch."
   ],
   "runtime_only_artifacts": [
     {
@@ -839,39 +848,16 @@
     "goal": "Decode pack96 entry02..05 within CC:DBF2..CC:DC5C using verified canonical ROM; preserve prior workstreams."
   },
   "last_completed_work_unit": {
-    "date": "2026-10-11",
-    "description": "Replayed eight independent real three-turn gamepad routes in each of pack0xBD, pack0xB9 and pack0xAB, 24 routes / 72 directional 72-frame segments. Verified continuous WRAM frames and screenshots against local SHA256, compiled each observed tile route, integrated clickable Viewer route traces (no cross-map transitions falsely added).",
-    "packs_tested": [
-      "0xBD",
-      "0xB9",
-      "0xAB"
-    ],
-    "source_maps": [
-      "cfg_t36_l150_v2",
-      "cfg_t25_l129_v2",
-      "cfg_t49_l176_v2"
-    ],
-    "real_controller_multiturn_routes": 24,
-    "72frame_directional_segments": 72,
-    "distinct_observed_tiles_by_pack": {
-      "0xBD": 35,
-      "0xB9": 57,
-      "0xAB": 57
-    },
-    "new_map_transition_edges": 0,
-    "all_other_exits_absent_proven": false,
-    "on_map_XY_Wram_cheat_used": false,
-    "world_to_original_scene_arrival_cheat_seeded": true,
-    "all_stories_traversable_proven": false,
-    "CPU_handler_PC_proven": false,
-    "viewer_route_panel_and_overlay": true,
-    "viewer_maps": 149,
-    "viewer_bound_edges": 77,
-    "viewer_transition_candidates": 1314,
+    "date": "2026-12-04",
+    "description": "New ROM-derived bounded terminal 56 source guard/conditional arrival crosslink for three dungeons, checked against prior 24 routes. No runtime experiment.",
+    "static_guard_candidates": 19,
+    "previously_missing_conditional_arrival_xy": 17,
+    "prior_guard_intersections": 0,
+    "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "local_raw_ROM_screenshots_frame_traces_committed": false,
-    "all_dedicated_hidden_emulator_states_restored": true,
-    "evidence": "docs/analysis/dungeon_three_pack_24_verified_routes_20261011.md"
+    "evidence": "docs/analysis/dungeon_three_pack_static_frontier_20261204.md",
+    "derived_data": "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
+    "reproduction_tool": "tools/python/audit_three_dungeon_static_frontier.py"
   },
   "completed_work_units": [
     {
@@ -1868,6 +1854,53 @@
       "hidden_emulator_restored": true,
       "raw_ROM_images_frames_savestates_not_committed": true,
       "evidence": "docs/analysis/pack60_dialogue_phase_world_return_20261011.md"
+    },
+    {
+      "date": "2026-10-11",
+      "description": "Replayed eight independent real three-turn gamepad routes in each of pack0xBD, pack0xB9 and pack0xAB, 24 routes / 72 directional 72-frame segments. Verified continuous WRAM frames and screenshots against local SHA256, compiled each observed tile route, integrated clickable Viewer route traces (no cross-map transitions falsely added).",
+      "packs_tested": [
+        "0xBD",
+        "0xB9",
+        "0xAB"
+      ],
+      "source_maps": [
+        "cfg_t36_l150_v2",
+        "cfg_t25_l129_v2",
+        "cfg_t49_l176_v2"
+      ],
+      "real_controller_multiturn_routes": 24,
+      "72frame_directional_segments": 72,
+      "distinct_observed_tiles_by_pack": {
+        "0xBD": 35,
+        "0xB9": 57,
+        "0xAB": 57
+      },
+      "new_map_transition_edges": 0,
+      "all_other_exits_absent_proven": false,
+      "on_map_XY_Wram_cheat_used": false,
+      "world_to_original_scene_arrival_cheat_seeded": true,
+      "all_stories_traversable_proven": false,
+      "CPU_handler_PC_proven": false,
+      "viewer_route_panel_and_overlay": true,
+      "viewer_maps": 149,
+      "viewer_bound_edges": 77,
+      "viewer_transition_candidates": 1314,
+      "project_percent_unchanged": 51.4,
+      "local_raw_ROM_screenshots_frame_traces_committed": false,
+      "all_dedicated_hidden_emulator_states_restored": true,
+      "evidence": "docs/analysis/dungeon_three_pack_24_verified_routes_20261011.md"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "New ROM-derived bounded terminal 56 source guard/conditional arrival crosslink for three dungeons, checked against prior 24 routes. No runtime experiment.",
+      "static_guard_candidates": 19,
+      "previously_missing_conditional_arrival_xy": 17,
+      "prior_guard_intersections": 0,
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/dungeon_three_pack_static_frontier_20261204.md",
+      "derived_data": "data/maps/transitions/dungeon_three_pack_static_frontier_20261204.json",
+      "reproduction_tool": "tools/python/audit_three_dungeon_static_frontier.py"
     }
   ]
 }

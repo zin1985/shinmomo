@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "kind": "static_dungeon_frontier_not_runtime_edges",
+  "rom_sha256": "f6a345e2f07f0cbc4eff7d4ff06ae88a814a98fdf100c7bf7351168c73916a98",
+  "route_evidence": "data/maps/transitions/dungeon_three_pack_24_controller_turn_routes_20261011.json",
+  "existing_catalog": "data/maps/transitions/map_transition_candidates.csv",
+  "count": 19,
+  "new_conditional_arrival_operands": 17,
+  "new_runtime_edges": 0,
+  "prior_guard_intersections": 0,
+  "rows": [
+    {
+      "script_pack": "0xAB",
+      "observed_source_config": "cfg_t49_l176_v2",
+      "record": 2,
+      "entry": "0x77",
+      "guard_addr": "CD:30C7",
+      "terminal_addr": "CD:30CC",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        4,
+        23,
+        4,
+        23
+      ],
+      "destination_pack": "0xAC",
+      "destination_entry": "0x02",
+      "destination": {
+        "entry_start": "CD:31CE",
+        "coordinate_opcode": "CD:31DF",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          4,
+          55
+        ],
+        "secondary_xy": [
+          4,
+          55
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 22,
+      "nearest_prior_route_indices": [
+        2,
+        4
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 2,
+      "entry": "0x77",
+      "guard_addr": "CD:5E0D",
+      "terminal_addr": "CD:5E12",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        60,
+        12,
+        60,
+        12
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x09",
+      "destination": {
+        "entry_start": "CD:5D62",
+        "coordinate_opcode": "CD:5D73",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          108,
+          12
+        ],
+        "secondary_xy": [
+          108,
+          12
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 13,
+      "nearest_prior_route_indices": [
+        6
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 3,
+      "entry": "0x77",
+      "guard_addr": "CD:5E1A",
+      "terminal_addr": "CD:5E1F",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        85,
+        13,
+        85,
+        13
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x0A",
+      "destination": {
+        "entry_start": "CD:5D7C",
+        "coordinate_opcode": "CD:5D8D",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          133,
+          13
+        ],
+        "secondary_xy": [
+          133,
+          13
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 19,
+      "nearest_prior_route_indices": [
+        7
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 4,
+      "entry": "0x77",
+      "guard_addr": "CD:5E27",
+      "terminal_addr": "CD:5E2C",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        83,
+        25,
+        83,
+        25
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x0B",
+      "destination": {
+        "entry_start": "CD:5D96",
+        "coordinate_opcode": "CD:5DA7",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          131,
+          25
+        ],
+        "secondary_xy": [
+          131,
+          25
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 12,
+      "nearest_prior_route_indices": [
+        1,
+        5
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 5,
+      "entry": "0x77",
+      "guard_addr": "CD:5E34",
+      "terminal_addr": "CD:5E39",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        58,
+        29,
+        58,
+        29
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x0C",
+      "destination": {
+        "entry_start": "CD:5DB0",
+        "coordinate_opcode": "CD:5DC1",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          106,
+          29
+        ],
+        "secondary_xy": [
+          106,
+          29
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 1,
+      "nearest_prior_route_indices": [
+        4
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 6,
+      "entry": "0x77",
+      "guard_addr": "CD:5E41",
+      "terminal_addr": "CD:5E46",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        89,
+        41,
+        89,
+        41
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x0D",
+      "destination": {
+        "entry_start": "CD:5DCA",
+        "coordinate_opcode": "CD:5DDB",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          137,
+          41
+        ],
+        "secondary_xy": [
+          137,
+          41
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 24,
+      "nearest_prior_route_indices": [
+        3
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 7,
+      "entry": "0x77",
+      "guard_addr": "CD:5E4E",
+      "terminal_addr": "CD:5E53",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        64,
+        42,
+        64,
+        42
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x0E",
+      "destination": {
+        "entry_start": "CD:5DE4",
+        "coordinate_opcode": "CD:5DF5",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          112,
+          42
+        ],
+        "secondary_xy": [
+          112,
+          42
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 11,
+      "nearest_prior_route_indices": [
+        2
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 8,
+      "entry": "0x77",
+      "guard_addr": "CD:5E5B",
+      "terminal_addr": "CD:5E60",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        108,
+        12,
+        108,
+        12
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x03",
+      "destination": {
+        "entry_start": "CD:5CC6",
+        "coordinate_opcode": "CD:5CD7",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          60,
+          12
+        ],
+        "secondary_xy": [
+          60,
+          12
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 43,
+      "nearest_prior_route_indices": [
+        7
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 9,
+      "entry": "0x77",
+      "guard_addr": "CD:5E68",
+      "terminal_addr": "CD:5E6D",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        133,
+        13,
+        133,
+        13
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x04",
+      "destination": {
+        "entry_start": "CD:5CE0",
+        "coordinate_opcode": "CD:5CF1",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          85,
+          13
+        ],
+        "secondary_xy": [
+          85,
+          13
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 67,
+      "nearest_prior_route_indices": [
+        7
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 10,
+      "entry": "0x77",
+      "guard_addr": "CD:5E75",
+      "terminal_addr": "CD:5E7A",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        131,
+        25,
+        131,
+        25
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x05",
+      "destination": {
+        "entry_start": "CD:5CFA",
+        "coordinate_opcode": "CD:5D0B",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          83,
+          25
+        ],
+        "secondary_xy": [
+          83,
+          25
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 60,
+      "nearest_prior_route_indices": [
+        1,
+        5
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 11,
+      "entry": "0x77",
+      "guard_addr": "CD:5E82",
+      "terminal_addr": "CD:5E87",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        106,
+        29,
+        106,
+        29
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x06",
+      "destination": {
+        "entry_start": "CD:5D14",
+        "coordinate_opcode": "CD:5D25",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          58,
+          29
+        ],
+        "secondary_xy": [
+          58,
+          29
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 35,
+      "nearest_prior_route_indices": [
+        5
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 12,
+      "entry": "0x77",
+      "guard_addr": "CD:5E8F",
+      "terminal_addr": "CD:5E94",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        137,
+        41,
+        137,
+        41
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x07",
+      "destination": {
+        "entry_start": "CD:5D2E",
+        "coordinate_opcode": "CD:5D3F",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          89,
+          41
+        ],
+        "secondary_xy": [
+          89,
+          41
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 72,
+      "nearest_prior_route_indices": [
+        3
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xB9",
+      "observed_source_config": "cfg_t25_l129_v2",
+      "record": 13,
+      "entry": "0x77",
+      "guard_addr": "CD:5E9C",
+      "terminal_addr": "CD:5EA1",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        112,
+        42,
+        112,
+        42
+      ],
+      "destination_pack": "0xB9",
+      "destination_entry": "0x08",
+      "destination": {
+        "entry_start": "CD:5D48",
+        "coordinate_opcode": "CD:5D59",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          64,
+          42
+        ],
+        "secondary_xy": [
+          64,
+          42
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 48,
+      "nearest_prior_route_indices": [
+        3
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xBD",
+      "observed_source_config": "cfg_t36_l150_v2",
+      "record": 2,
+      "entry": "0x77",
+      "guard_addr": "CD:6D87",
+      "terminal_addr": "CD:6D90",
+      "guard_kind": "exact_point_nested_A0_return_unproven",
+      "source_rect": [
+        15,
+        4,
+        15,
+        4
+      ],
+      "destination_pack": "0xBD",
+      "destination_entry": "0x04",
+      "destination": {
+        "entry_start": "CD:6CF7",
+        "coordinate_opcode": "CD:6D08",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          7,
+          62
+        ],
+        "secondary_xy": [
+          7,
+          62
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 29,
+      "nearest_prior_route_indices": [
+        0,
+        1
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false,
+      "nested_target": "CD:6E26"
+    },
+    {
+      "script_pack": "0xBD",
+      "observed_source_config": "cfg_t36_l150_v2",
+      "record": 3,
+      "entry": "0x77",
+      "guard_addr": "CD:6D98",
+      "terminal_addr": "CD:6D9D",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        7,
+        62,
+        7,
+        62
+      ],
+      "destination_pack": "0xBD",
+      "destination_entry": "0x03",
+      "destination": {
+        "entry_start": "CD:6CDB",
+        "coordinate_opcode": "CD:6CEC",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          15,
+          5
+        ],
+        "secondary_xy": [
+          15,
+          5
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 29,
+      "nearest_prior_route_indices": [
+        2,
+        4
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xBD",
+      "observed_source_config": "cfg_t36_l150_v2",
+      "record": 4,
+      "entry": "0x77",
+      "guard_addr": "CD:6DA5",
+      "terminal_addr": "CD:6DAA",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        10,
+        55,
+        10,
+        55
+      ],
+      "destination_pack": "0xBD",
+      "destination_entry": "0x06",
+      "destination": {
+        "entry_start": "CD:6D2B",
+        "coordinate_opcode": "CD:6D3C",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          23,
+          53
+        ],
+        "secondary_xy": [
+          23,
+          53
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 19,
+      "nearest_prior_route_indices": [
+        2,
+        4
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xBD",
+      "observed_source_config": "cfg_t36_l150_v2",
+      "record": 5,
+      "entry": "0x77",
+      "guard_addr": "CD:6DB2",
+      "terminal_addr": "CD:6DB7",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        23,
+        53,
+        23,
+        53
+      ],
+      "destination_pack": "0xBD",
+      "destination_entry": "0x05",
+      "destination": {
+        "entry_start": "CD:6D11",
+        "coordinate_opcode": "CD:6D22",
+        "setup_52_lengths": [
+          5,
+          6,
+          6
+        ],
+        "xy": [
+          10,
+          55
+        ],
+        "secondary_xy": [
+          10,
+          55
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": true,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 20,
+      "nearest_prior_route_indices": [
+        3,
+        5
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xBD",
+      "observed_source_config": "cfg_t36_l150_v2",
+      "record": 6,
+      "entry": "0x77",
+      "guard_addr": "CD:6DBF",
+      "terminal_addr": "CD:6DC4",
+      "guard_kind": "exact_point",
+      "source_rect": [
+        23,
+        59,
+        23,
+        59
+      ],
+      "destination_pack": "0xBE",
+      "destination_entry": "0x03",
+      "destination": {
+        "entry_start": "CD:6EC4",
+        "coordinate_opcode": "CD:6EC4",
+        "setup_52_lengths": [],
+        "xy": [
+          54,
+          149
+        ],
+        "secondary_xy": [
+          54,
+          149
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": false,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 26,
+      "nearest_prior_route_indices": [
+        3,
+        5
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    },
+    {
+      "script_pack": "0xBD",
+      "observed_source_config": "cfg_t36_l150_v2",
+      "record": 7,
+      "entry": "0x89",
+      "guard_addr": "CD:6DCC",
+      "terminal_addr": "CD:6DD3",
+      "guard_kind": "inclusive_rectangle",
+      "source_rect": [
+        4,
+        54,
+        6,
+        56
+      ],
+      "destination_pack": "0xBE",
+      "destination_entry": "0x02",
+      "destination": {
+        "entry_start": "CD:6EA8",
+        "coordinate_opcode": "CD:6EA8",
+        "setup_52_lengths": [],
+        "xy": [
+          43,
+          131
+        ],
+        "secondary_xy": [
+          43,
+          131
+        ],
+        "requires_normal_mode_and_nonzero_13B8": true
+      },
+      "previous_catalog_xy_missing": false,
+      "guard_observed_in_prior_routes": false,
+      "nearest_prior_endpoint_manhattan": 22,
+      "nearest_prior_route_indices": [
+        2,
+        4
+      ],
+      "confidence": "strong_candidate",
+      "runtime_activation_proven": false
+    }
+  ]
+}
