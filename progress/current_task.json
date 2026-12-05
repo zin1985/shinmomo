@@ -6,7 +6,7 @@
   "status": "active",
   "workstream": "map-transition-event-graph",
   "title": "Extend three dungeons to verified staircase and cross-map exits",
-  "base_main_head_verified": "3152ff6b6b375bd2dcfb2d89b55fb3a359cfbb93",
+  "base_main_head_verified": "c34f340df782bd5c841b1e6c288d02f820ba52b7",
   "protocol": "docs/project/ROLLING_WORK_PROTOCOL.md",
   "goal": "Verify story-dependent map traversal and source-map ownership for all world, village and dungeon configurations, using canonical ROM/runtime evidence only.",
   "definition_of_done": [
@@ -463,7 +463,7 @@
   "next_actions": [
     {
       "order": 1,
-      "action": "Investigate 9 terrain mismatch sites, active map pack vs VM slot context, high-frequency A0 return blockers. No source ownership promotion from corroboration alone. See docs/analysis/spatial_caller_terrain_research_20261205.md"
+      "action": "Trace staged page index mapping for VM66, seven remaining discrepancies and active map/VM pack ownership; high-frequency A0 callee return analysis. See docs/analysis/dynamic_terrain_exception_research_20261205.md"
     },
     {
       "order": 2,
@@ -710,7 +710,9 @@
     "docs/analysis/spatial_vm_viewer_20261205.md",
     "viewer/data/spatial_vm_research.json",
     "docs/analysis/spatial_caller_terrain_research_20261205.md",
-    "viewer/data/spatial_caller_research.json"
+    "viewer/data/spatial_caller_research.json",
+    "docs/analysis/dynamic_terrain_exception_research_20261205.md",
+    "viewer/data/spatial_exception_research.json"
   ],
   "chat_policy": {
     "narration": "minimal",
@@ -875,11 +877,11 @@
   },
   "last_completed_work_unit": {
     "date": "2026-12-05",
-    "description": "552 caller families classified: entry77 524, exact entry79 seeds 15, entry89 13. 459/468 direct coordinate terrain matches; 9 discrepancies. 187 existing arrival setters crosschecked. Viewer metadata and browser tests PASS, no source promotion.",
+    "description": "8039-entry static scan: 397 metatile write and 127 page copy sites; 2/9 discrepancies have exact same-pack flag-guarded primary write to attribute51; 7 unresolved. Viewer searchable panel and Chrome tests PASS.",
     "new_runtime_edges": 0,
     "project_percent_unchanged": 51.4,
-    "evidence": "docs/analysis/spatial_caller_terrain_research_20261205.md",
-    "derived_data": "viewer/data/spatial_caller_research.json"
+    "evidence": "docs/analysis/dynamic_terrain_exception_research_20261205.md",
+    "derived_data": "viewer/data/spatial_exception_research.json"
   },
   "completed_work_units": [
     {
@@ -2034,6 +2036,14 @@
       "project_percent_unchanged": 51.4,
       "evidence": "docs/analysis/spatial_vm_viewer_20261205.md",
       "derived_data": "viewer/data/spatial_vm_research.json"
+    },
+    {
+      "date": "2026-12-05",
+      "description": "552 caller families classified: entry77 524, exact entry79 seeds 15, entry89 13. 459/468 direct coordinate terrain matches; 9 discrepancies. 187 existing arrival setters crosschecked. Viewer metadata and browser tests PASS, no source promotion.",
+      "new_runtime_edges": 0,
+      "project_percent_unchanged": 51.4,
+      "evidence": "docs/analysis/spatial_caller_terrain_research_20261205.md",
+      "derived_data": "viewer/data/spatial_caller_research.json"
     }
   ]
 }

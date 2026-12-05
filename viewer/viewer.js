@@ -70,6 +70,28 @@ function abPreview(m){
 }
 
 const spatialDoc=await fetch('./data/spatial_vm_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const exceptionDoc=await fetch('./data/spatial_exception_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const exceptionByTerminal=new Map((exceptionDoc?.exceptions||[]).map(r=>[r.terminal,r]));
+function exceptionNote(g){
+  const e=exceptionByTerminal.get(g.terminal);if(!e)return '';
+  if(!e.matching_primary_write_candidates.length)return ' / 副レイヤー・方向補正・既知書換候補でも未解決';
+  return ' / 動的書換候補: '+e.matching_primary_write_candidates.map(w=>w.site+' → 0x'+w.projected_new_attribute+(w.local_flag_guard?' / $'+w.local_flag_guard.wram+' bit'+w.local_flag_guard.bit+'='+w.local_flag_guard.expected:'')).join('; ')+'（実行順序未確認）';
+}
+function renderMapWriteResearch(m){
+  const info=q('#mapWriteSummary'),host=q('#mapWriteResults');host.replaceChildren();
+  if(!exceptionDoc){info.textContent='動的地形研究データ未収録';return;}
+  const term=q('#mapWriteSearch').value.trim().toLowerCase(),scope=q('#mapWriteScope').value;
+  const packs=new Set(spatialForMap(m).map(g=>g.pack));
+  if(selectedPack)packs.add(selectedPack.replace(/^0x/i,'').toUpperCase());
+  const all=[...exceptionDoc.map_writes,...exceptionDoc.page_copies.map(w=>({...w,opcode:'66'}))];
+  const rows=all.filter(w=>(scope==='all'||packs.has(w.pack))&&(!term||JSON.stringify(w).toLowerCase().includes(term)));
+  info.textContent='全 '+all.length+' 命令位置 / 一覧 '+rows.length+' 件。パック一致は元マップ証明ではありません。';
+  for(const w of rows){
+    const d=document.createElement('details'),h=document.createElement('summary'),pre=document.createElement('pre');
+    h.textContent=w.site+' / pack '+w.pack+' / 0x'+w.opcode+(w.rect?' / '+w.layer+' ('+w.rect.join(',')+') / metatile '+w.metatile:' / page '+w.source_page_index+' → '+w.destination_page_index)+(w.local_flag_guard?' / $'+w.local_flag_guard.wram+' bit'+w.local_flag_guard.bit+'='+w.local_flag_guard.expected:'');
+    pre.textContent=JSON.stringify(w,null,2);d.append(h,pre);host.append(d);
+  }
+}
 const callerDoc=await fetch('./data/spatial_caller_research.json').then(r=>r.ok?r.json():null).catch(()=>null);
 const callerByTerminal=new Map((callerDoc?.rows||[]).map(r=>[r[0],Object.fromEntries(callerDoc.columns.map((k,i)=>[k,r[i]]))]));
 const spatialRows=(spatialDoc?.rows||[]).map(r=>({...Object.fromEntries(spatialDoc.columns.map((k,i)=>[k,r[i]])),caller_research:callerByTerminal.get(r[0])||null}));
@@ -97,7 +119,7 @@ function renderSpatialResearch(m){
   if(callerDoc){const t=callerDoc.summary;info.textContent+=' / 地形条件照合 '+t.terrain77_low_nibble1_match+'/'+t.terrain77_testable+'件一致（静的裏付けのみ）';}
 
   for(const g of results){
-    const d=document.createElement('details'),h=document.createElement('summary'),pre=document.createElement('pre');h.textContent=spatialLine(g)+callerNote(g,m.config_id);pre.textContent=JSON.stringify(g,null,2);d.append(h,pre);
+    const d=document.createElement('details'),h=document.createElement('summary'),pre=document.createElement('pre');h.textContent=spatialLine(g)+callerNote(g,m.config_id)+exceptionNote(g);pre.textContent=JSON.stringify({...g,exception_research:exceptionByTerminal.get(g.terminal)||null},null,2);d.append(h,pre);
     for(const cid of g.display_configs){const btn=document.createElement('button');btn.textContent='投影先 '+cid;btn.onclick=()=>{const m=world.maps.find(x=>x.config_id===cid);if(m){q('#terrainToggle').checked=true;q('#spatialToggle').checked=true;selectMap(m,null,'0x'+g.pack);}};d.append(btn);}
     host.append(d);
   }
@@ -186,7 +208,7 @@ function inspectTerrain(ev){
     if(pos.xy[0]===x&&pos.xy[1]===y)rows.push('静的配置分岐: $1255 bit7='+pos.flag_value+' / '+pos.site+' / selector '+pos.selector+' (再配置の実行条件は未確定)');
   }
   if(q('#spatialToggle').checked)for(const g of spatialForMap(m)){
-    if(x>=g.rect[0]&&x<=g.rect[2]&&y>=g.rect[1]&&y<=g.rect[3])rows.push('静的座標条件: '+spatialLine(g)+callerNote(g,m.config_id)+' / 実行・現在地は未確定');
+    if(x>=g.rect[0]&&x<=g.rect[2]&&y>=g.rect[1]&&y<=g.rect[3])rows.push('静的座標条件: '+spatialLine(g)+callerNote(g,m.config_id)+exceptionNote(g)+' / 実行・現在地は未確定');
   }
   terrainInspect.textContent=rows.join('\n');
 }
@@ -911,7 +933,7 @@ async function selectMap(m,focus=null,pack=undefined){
   document.querySelectorAll('.mapButton').forEach(b=>b.classList.toggle('active',b.dataset.id===m.config_id));
   q('#title').textContent=mapDisplayName(m,selectedPack)+(selectedPack?' ['+selectedPack+']':(packs.length>1?' [scene pack unresolved]':''));
   renderMap(m);
-  renderAnalysisEvidence(m); renderVMResearch(m); renderSpatialResearch(m);
+  renderAnalysisEvidence(m); renderVMResearch(m); renderSpatialResearch(m); renderMapWriteResearch(m);
   renderLocationDialogues(m);
   renderControllerRoutes(m);
   detail.textContent='loading structural layers...';
@@ -1070,6 +1092,8 @@ q('#dialogueCandidatesToggle').addEventListener('change',()=>{
 });
 q('#zoom').addEventListener('input',()=>{applyZoom();if(selectedMap)renderFocus(selectedMap);});
 stage.addEventListener('click',()=>clearDialogue());
+q('#mapWriteScope').addEventListener('change',()=>{if(selectedMap)renderMapWriteResearch(selectedMap);});
+q('#mapWriteSearch').addEventListener('input',()=>{if(selectedMap)renderMapWriteResearch(selectedMap);});
 q('#spatialToggle').addEventListener('change',()=>{if(selectedMap)renderTerrain(selectedMap);});
 q('#spatialScope').addEventListener('change',()=>{if(selectedMap)renderSpatialResearch(selectedMap);});
 q('#spatialSearch').addEventListener('input',()=>{if(selectedMap)renderSpatialResearch(selectedMap);});

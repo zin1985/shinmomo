@@ -16,6 +16,7 @@ on:
       - 'scripts/test_spatial_vm_viewer.py'
       - 'tools/python/build_spatial_vm_research.py'
       - 'tools/python/build_spatial_caller_research.py'
+      - 'tools/python/build_spatial_exception_research.py'
       - 'tools/python/build_static_vm_research.py'
       - 'tools/python/build_static_terrain_research.py'
       - 'data/maps/**'

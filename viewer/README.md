@@ -315,3 +315,8 @@ Enable the terrain layer and **座標条件候補を重ねる** to display condi
 ## Spatial caller corroboration (2026-12-05)
 
 Spatial research rows now include ROM-backed caller family and projected raw attribute evidence. Entry77 (524 sites) has a terrain low-nibble-change dispatch path; 459 of 468 comparable sites have at least one matching projected attribute. Entry79 (15 sites) matches exact current-pack seed pointers; entry89 (13 sites) has two potential dispatch paths. These strengthen hypotheses, not source ownership. Inspect the candidate details and map-cell text. Rebuild using `python tools/python/build_spatial_caller_research.py --rom PATH`.
+
+
+## Dynamic terrain research (2026-12-05)
+
+Search 524 candidate instruction sites (297 single-cell writes, 100 rectangle writes, 127 page copies). Two of nine raw-attribute discrepancies have exact same-pack flag-guarded tile-write witnesses; seven remain unresolved. The panel shows local flag predicates and operands, not actual story state or proven active map ownership. Rebuild with `python tools/python/build_spatial_exception_research.py --rom PATH`.

@@ -31,5 +31,20 @@ def check(root):
     assert sum(bool(r["low_nibble1_configs"]) for r in cs)==459
     for r in cs:
         assert r["low_nibble1_configs"]==[cid for cid,a in r["projected_attributes"] if int(a,16)&15==1]
-    return {"rows":len(rows),"maps":len(counts),"displayable":541,"edges_unchanged":77,"terrain77_matches":459}
+    ex=read(root/"data/spatial_exception_research.json")
+    assert len(ex["exceptions"])==9
+    assert {r["terminal"] for r in ex["exceptions"]}=={r["terminal"] for r in cs if r["projected_attributes"] and not r["low_nibble1_configs"]}
+    assert len(ex["map_writes"])==397 and len(ex["page_copies"])==127
+    assert len({(r["pack"],r["site"]) for r in ex["map_writes"]})==397
+    assert len({(r["pack"],r["site"]) for r in ex["page_copies"]})==127
+    assert Counter(r["opcode"] for r in ex["map_writes"])=={"63":297,"67":100}
+    assert ex["summary"]["map_write_packs"]==len({r["pack"] for r in ex["map_writes"]})
+    assert sum(bool(r["matching_primary_write_candidates"]) for r in ex["exceptions"])==2
+    for terminal,site,wram,bit in [("CD:026E","CD:024C","1252",7),("CD:150D","CD:14EB","1253",5)]:
+        r=next(r for r in ex["exceptions"] if r["terminal"]==terminal)
+        q=r["matching_primary_write_candidates"][0]
+        assert q["site"]==site and q["projected_new_attribute"]=="51"
+        assert (q["local_flag_guard"]["wram"],q["local_flag_guard"]["bit"],q["local_flag_guard"]["expected"])==(wram,bit,1)
+    assert ex["summary"]["secondary_match"]==ex["summary"]["direction_match"]==0
+    return {"rows":len(rows),"maps":len(counts),"displayable":541,"edges_unchanged":77,"terrain77_matches":459,"map_writes":397,"page_copies":127,"exception_explanations":2}
 if __name__=="__main__":print(json.dumps({"source":check(R/"viewer"),"bundle":check(R/"dist/viewer-site")}))

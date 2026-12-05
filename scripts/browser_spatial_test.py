@@ -26,6 +26,13 @@ try:
         assert page.locator("#spatialResults details").count()==1
         page.locator("#spatialResults summary").click()
         assert "新規カタログ候補" in page.locator("#spatialResults summary").inner_text()
+        page.locator("#spatialSearch").fill("CD:026E")
+        assert "CD:024C" in page.locator("#spatialResults summary").inner_text()
+        page.locator("#mapWriteScope").select_option("all")
+        assert page.locator("#mapWriteResults details").count()==524
+        page.locator("#mapWriteSearch").fill("CD:024C")
+        assert page.locator("#mapWriteResults details").count()==1
+        assert "$1252 bit7=1" in page.locator("#mapWriteResults summary").inner_text()
         assert not errors,errors
         print(json.dumps({"ok":True,"all_rows":552,"ab_click":True,"new_site_search":True,"page_errors":errors}))
         b.close()

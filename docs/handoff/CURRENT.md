@@ -1,5 +1,7 @@
 # CURRENT rolling handoff
 
+> **2026-12-05 dynamic terrain:** 397 tile-write sites (63=297,67=100), 127 page-copy sites (66), 8039 entries scanned with 12 overlap exclusions. Two of nine discrepancies have exact same-pack flag-guarded write candidates to property51; seven unresolved. Viewer searchable panel, local Chrome and regressions PASS. No source/edge promotion. See docs/analysis/dynamic_terrain_exception_research_20261205.md.
+
 > **2026-12-05 caller corroboration:** 552 sites classified into entry77 524 / exact entry79 seed15 / entry89 13. 459/468 comparable direct-coordinate sites match raw low-nibble1, 9 mismatch; 187 already-known arrival setters crosschecked. Viewer caller evidence and Chrome tests PASS. No source ownership promotion; 77 edges unchanged. See docs/analysis/spatial_caller_terrain_research_20261205.md.
 
 > **2026-12-05 spatial VM viewer:** overnight 12/12, 552 unique terminal sites ROM verified; 549 exact catalog joins, 3 new research sites. 541 in-grid candidates/57 configs (539 normal/composite projections/55 configs; Mode7 2 list-only), 11 outside grid. Source provenance separate; 77 edges/1314 candidates unchanged. Local browser/integrity/15 route tests PASS. See docs/analysis/spatial_vm_viewer_20261205.md.
